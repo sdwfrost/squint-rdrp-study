@@ -2,9 +2,9 @@ PYTHON ?= python3
 UV ?= uv
 SQUINT_THREADS ?= 8
 
-.PHONY: all fetch core storage asr islands prototypes figures clean
+.PHONY: all fetch core storage asr islands prototypes figures render clean
 
-all: fetch core storage asr islands prototypes figures
+all: fetch core storage asr islands prototypes figures render
 
 fetch:
 	$(PYTHON) scripts/00_fetch_rdrp_scan.py
@@ -26,6 +26,9 @@ prototypes:
 
 figures:
 	MPLCONFIGDIR=/tmp/mpl_squint_rdrp $(UV) run --with matplotlib --with numpy --with scipy python3 scripts/06_make_figures.py
+
+render:
+	$(PYTHON) scripts/07_render_manuscript.py
 
 clean:
 	rm -rf .work

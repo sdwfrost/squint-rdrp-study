@@ -10,7 +10,9 @@ Reproducible dataset, analysis pipeline, publication-grade figures, and suppleme
 
 ## Manuscript & Figures
 
-- **GitHub-readable Supplementary Manuscript:** [manuscript/supplementary_rdrp_study.md](manuscript/supplementary_rdrp_study.md)
+- **Rendered PDF Manuscript:** [manuscript/supplementary_rdrp_study.pdf](manuscript/supplementary_rdrp_study.pdf)
+- **Self-Contained HTML5 Manuscript (offline, embedded 300-DPI figures & MathML):** [manuscript/supplementary_rdrp_study.html](manuscript/supplementary_rdrp_study.html)
+- **GitHub-readable Markdown Edition:** [manuscript/supplementary_rdrp_study.md](manuscript/supplementary_rdrp_study.md)
 - **LaTeX Source & Bibliography:** [manuscript/supplementary_rdrp_study.tex](manuscript/supplementary_rdrp_study.tex) | [manuscript/references.bib](manuscript/references.bib)
 - **Six Multi-Panel Figures (PDF, SVG, 300-DPI PNG):** [manuscript/figures/](manuscript/figures/)
   - **Fig. S1:** Terminal `X`-padding prevalence & `--trim-terminal-x` ablation ([PNG](manuscript/figures/figS1_trimx_ablation.png))
