@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Run SQUINT core benchmarks: raw vs --trim-terminal-x, 3 whole Riboviria phyla, blind pools & decoy calibration."""
+"""v2 Core Benchmarks:
+  1. Controlled common-reference ablation (SQUINT raw vs --trim-terminal-x vs MAFFT --auto vs MAFFT L-INS-i)
+  2. All 3 complete Orthornavirae phyla (856 seqs, zero dropped) with ARI/NMI/V-measure/Completeness/Purity
+  3. Blind multi-group pools & upgraded 88-sequence decoy calibration (with UniProt non-RdRp viral proteins)
+"""
 import csv
 import json
 import os
@@ -13,32 +17,44 @@ from common import (
     COHORT_DIR,
     TABLES_DIR,
     WORK_DIR,
+    clustering_metrics,
+    collect_provenance,
+    eval_msa_against_masked_ref,
+    find_mafft_bin,
     find_squint_bin,
-    parse_eval_ref_line,
+    read_fa,
+    write_fa,
 )
 
 SQUINT = find_squint_bin()
+MAFFT = find_mafft_bin()
 THREADS = os.environ.get("SQUINT_THREADS", "8")
 os.makedirs(WORK_DIR, exist_ok=True)
 os.makedirs(TABLES_DIR, exist_ok=True)
 os.makedirs(ARCHIVES_DIR, exist_ok=True)
 
+NEGARNA_SUBPHYLUM = {
+    "Ellioviricetes": "Polyploviricotina",
+    "Insthoviricetes": "Polyploviricotina",
+    "Monjiviricetes": "Haploviricotina",
+    "Milneviricetes": "Haploviricotina",
+    "Chunqiuviricetes": "Haploviricotina",
+    "Yunchangviricetes": "Haploviricotina",
+}
 
-def run_squint(name: str, fasta_path: str, trim_x: bool = True, eval_ref: bool = False):
+
+def run_squint(name: str, fasta_path: str, trim_x: bool = True):
     hnex = os.path.join(WORK_DIR, f"{name}.hnex")
     jout = os.path.join(WORK_DIR, f"{name}.ledger.json")
     cmd = [SQUINT, fasta_path, "--mode", "protein", "-T", THREADS, "--hnex", hnex, "-j", jout]
     if trim_x:
         cmd.append("--trim-terminal-x")
-    if eval_ref:
-        cmd.append("--eval-ref")
     t0 = time.perf_counter()
     res = subprocess.run(cmd, capture_output=True, text=True, check=True)
     dt = time.perf_counter() - t0
     with open(os.path.join(WORK_DIR, f"{name}.stderr.log"), "w") as f:
         f.write(res.stderr)
     ledger = json.load(open(jout))
-    ref_metrics = parse_eval_ref_line(res.stderr)
     trim_info = {"trimmed_seqs": 0, "trimmed_x": 0}
     for line in res.stderr.splitlines():
         if "[Trim Terminal X]" in line:
@@ -48,52 +64,36 @@ def run_squint(name: str, fasta_path: str, trim_x: bool = True, eval_ref: bool =
                     trim_info["trimmed_x"] = int(toks[idx + 1])
                 if tok == "across" and idx + 1 < len(toks):
                     trim_info["trimmed_seqs"] = int(toks[idx + 1].split("/")[0])
-    return dt, ledger, ref_metrics, trim_info, hnex, jout
+    return dt, ledger, trim_info, hnex, jout
 
 
-def summarize_ledger(name: str, variant: str, dt: float, ledger: dict, ref_metrics, trim_info):
-    comps = ledger["components"]
-    tot_cols = sum(c["num_columns"] for c in comps)
-    tot_gf = sum(c["num_global_fine_cols"] for c in comps)
-    tot_cl = sum(c["num_clade_local_cols"] for c in comps)
-    tot_pr = sum(c["num_lineage_private_cols"] for c in comps)
-    tot_hb = sum(len(c["horizon_bubbles"]) for c in comps)
-    mean_p = (
-        sum(c["mean_core_posterior"] * len(c["sequence_ids"]) for c in comps)
-        / max(1, ledger["num_sequences"])
-    )
-    l0 = ledger["raw_null_cohort_nats"]
-    lprov = ledger["provenance_cohort_nats"]
-    gain = ledger["net_cohort_gain_nats"]
-    return {
-        "cohort": name,
-        "variant": variant,
-        "num_sequences": ledger["num_sequences"],
-        "runtime_s": round(dt, 3),
-        "trimmed_seqs": trim_info["trimmed_seqs"],
-        "trimmed_x_chars": trim_info["trimmed_x"],
-        "num_components": ledger["num_homology_components"],
-        "total_cols": tot_cols,
-        "global_fine_cols": tot_gf,
-        "clade_local_cols": tot_cl,
-        "private_cols": tot_pr,
-        "horizon_bubbles": tot_hb,
-        "mean_core_posterior": round(mean_p, 4),
-        "raw_null_nats": round(l0, 1),
-        "provenance_nats": round(lprov, 1),
-        "net_gain_nats": round(gain, 1),
-        "compression_pct": round(100.0 * gain / max(1e-9, l0), 2),
-        "pair_precision": round(ref_metrics["pair_precision"], 4) if ref_metrics else None,
-        "pair_recall": round(ref_metrics["pair_recall"], 4) if ref_metrics else None,
-        "pair_f1": round(ref_metrics["pair_f1"], 4) if ref_metrics else None,
-        "exact_col_tc": round(ref_metrics["exact_col_tc"], 4) if ref_metrics else None,
-    }
+def run_mafft(name: str, unaligned_fa: str, mode: str = "auto"):
+    out_fa = os.path.join(WORK_DIR, f"{name}.mafft_{mode}.fa")
+    if mode == "linsi":
+        cmd = [MAFFT, "--localpair", "--maxiterate", "1000", "--thread", THREADS, "--quiet", unaligned_fa]
+    else:
+        cmd = [MAFFT, "--auto", "--thread", THREADS, "--quiet", unaligned_fa]
+    t0 = time.perf_counter()
+    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    dt = time.perf_counter() - t0
+    with open(out_fa, "w", encoding="utf-8") as f:
+        f.write(res.stdout)
+    recs = read_fa(out_fa)
+    aln_dict = {h.split()[0]: s.upper() for h, s in recs}
+    n_cols = len(recs[0][1]) if recs else 0
+    return dt, aln_dict, n_cols, out_fa
+
+
+def ledger_to_single_msa(ledger: dict):
+    """Return dict[sid] -> aligned_seq if single component; else None."""
+    if len(ledger["components"]) != 1:
+        return None
+    return {pair[0]: pair[1].upper() for pair in ledger["components"][0]["aligned_fasta"]}
 
 
 def taxon_label(cohort: str, sid: str) -> str:
     if cohort in ("mixed_5groups_blind", "dark_5clusters_blind", "decoy_calibration_pool"):
         return sid.split("|", 1)[0]
-    # Phylum headers: Phylum_OrderOrClass_...
     parts = sid.split("_")
     return parts[1] if len(parts) > 1 else sid
 
@@ -110,54 +110,112 @@ def main():
         "reovirales",
     ]
 
-    print("=== 1. CURATED COHORTS: RAW vs --trim-terminal-x ABLATION ===", flush=True)
+    print("=== 1. CONTROLLED COMMON-REFERENCE BENCHMARK: SQUINT (RAW & TRIM-X) vs MAFFT (--auto & L-INS-i) ===", flush=True)
     for name in curated:
-        fa = os.path.join(COHORT_DIR, f"{name}.dedup_msa.fasta")
-        for variant, trim_x in [("raw_padded", False), ("trim_terminal_x", True)]:
+        san_fa = os.path.join(COHORT_DIR, f"{name}.sanitized_msa.fasta")
+        ref_fa = os.path.join(COHORT_DIR, f"{name}.masked_ref_msa.fasta")
+        ref_recs = read_fa(ref_fa)
+        ref_dict = {h: s.upper() for h, s in ref_recs}
+        # Prepare clean unaligned input for MAFFT (exact same terminal-X-trimmed residues as SQUINT --trim-terminal-x!)
+        unaligned_fa = os.path.join(WORK_DIR, f"{name}.trimmed_unaligned.fa")
+        write_fa(unaligned_fa, [(h, s.replace("-", "").replace(".", "")) for h, s in ref_recs])
+
+        # (a) SQUINT raw_padded vs trim_terminal_x (both scored against IDENTICAL ref_dict!)
+        for variant, trim_x in [("squint_raw_padded", False), ("squint_trim_x", True)]:
             tag = f"{name}_{variant}"
-            dt, ledger, ref_m, tinfo, hnex, _ = run_squint(tag, fa, trim_x=trim_x, eval_ref=True)
-            row = summarize_ledger(name, variant, dt, ledger, ref_m, tinfo)
+            dt, ledger, tinfo, hnex, jout = run_squint(tag, san_fa, trim_x=trim_x)
+            pred_msa = ledger_to_single_msa(ledger)
+            ev = eval_msa_against_masked_ref(ref_dict, pred_msa, strip_pred_terminal_x=(not trim_x)) if pred_msa else None
+            comps = ledger["components"]
+            row = {
+                "cohort": name,
+                "method": variant,
+                "num_sequences": ledger["num_sequences"],
+                "runtime_s": round(dt, 3),
+                "trimmed_x_chars": tinfo["trimmed_x"],
+                "num_components": ledger["num_homology_components"],
+                "total_cols": sum(c["num_columns"] for c in comps),
+                "global_fine_cols": sum(c["num_global_fine_cols"] for c in comps),
+                "clade_local_cols": sum(c["num_clade_local_cols"] for c in comps),
+                "private_cols": sum(c["num_lineage_private_cols"] for c in comps),
+                "horizon_bubbles": sum(len(c["horizon_bubbles"]) for c in comps),
+                "mean_core_posterior": round(
+                    sum(c["mean_core_posterior"] * len(c["sequence_ids"]) for c in comps) / max(1, ledger["num_sequences"]), 4
+                ),
+                "net_gain_nats": round(ledger["net_cohort_gain_nats"], 1),
+                "compression_pct": round(100.0 * ledger["net_cohort_gain_nats"] / max(1e-9, ledger["raw_null_cohort_nats"]), 2),
+                "pair_precision": ev["pair_precision"] if ev else None,
+                "pair_recall": ev["pair_recall"] if ev else None,
+                "pair_f1": ev["pair_f1"] if ev else None,
+                "exact_col_tc": ev["exact_col_tc"] if ev else None,
+            }
             ablation_rows.append(row)
-            f1_s = f"{row['pair_f1']:.4f}" if row["pair_f1"] is not None else "n/a(multi)"
-            pr_s = f"{row['pair_precision']:.4f}" if row["pair_precision"] is not None else "n/a"
+            if trim_x:
+                shutil.copy2(hnex, os.path.join(WORK_DIR, f"{name}.hnex"))
+                shutil.copy2(jout, os.path.join(WORK_DIR, f"{name}.ledger.json"))
+            ev_s = f"Prec={ev['pair_precision']:.3f} Rec={ev['pair_recall']:.3f} F1={ev['pair_f1']:.3f} TC={ev['exact_col_tc']:.3f}" if ev else f"({row['num_components']} comps)"
+            print(f"  {name:20s} [{variant:17s}] {dt:5.2f}s | cols={row['total_cols']:5d} | {ev_s}", flush=True)
+
+        # (b) MAFFT --auto and MAFFT L-INS-i on identical trimmed unaligned sequences
+        for mmode in ("auto", "linsi"):
+            dt_m, m_dict, m_cols, _ = run_mafft(name, unaligned_fa, mode=mmode)
+            ev_m = eval_msa_against_masked_ref(ref_dict, m_dict, strip_pred_terminal_x=False)
+            row_m = {
+                "cohort": name,
+                "method": f"mafft_{mmode}",
+                "num_sequences": len(ref_recs),
+                "runtime_s": round(dt_m, 3),
+                "trimmed_x_chars": 0,
+                "num_components": 1,
+                "total_cols": m_cols,
+                "global_fine_cols": None,
+                "clade_local_cols": None,
+                "private_cols": None,
+                "horizon_bubbles": None,
+                "mean_core_posterior": None,
+                "net_gain_nats": None,
+                "compression_pct": None,
+                "pair_precision": ev_m["pair_precision"],
+                "pair_recall": ev_m["pair_recall"],
+                "pair_f1": ev_m["pair_f1"],
+                "exact_col_tc": ev_m["exact_col_tc"],
+            }
+            ablation_rows.append(row_m)
             print(
-                f"  {name:20s} [{variant:15s}] {dt:5.2f}s | comps={row['num_components']} | "
-                f"cols={row['total_cols']:5d} GF={row['global_fine_cols']:4d} | Prec={pr_s} F1={f1_s}",
+                f"  {name:20s} [mafft_{mmode:11s}] {dt_m:5.2f}s | cols={m_cols:5d} | "
+                f"Prec={ev_m['pair_precision']:.3f} Rec={ev_m['pair_recall']:.3f} F1={ev_m['pair_f1']:.3f} TC={ev_m['exact_col_tc']:.3f}",
                 flush=True,
             )
-            if variant == "trim_terminal_x":
-                # Keep canonical symlink/copy for downstream scripts
-                shutil.copy2(hnex, os.path.join(WORK_DIR, f"{name}.hnex"))
-                shutil.copy2(
-                    os.path.join(WORK_DIR, f"{tag}.ledger.json"),
-                    os.path.join(WORK_DIR, f"{name}.ledger.json"),
-                )
 
-    # Also run raw_padded vs trim_terminal_x on Duplornaviricota for whole-phylum X-padding ablation
-    print("\n=== 2. THREE WHOLE RIBOVIRIA PHYLA (dsRNA, -ssRNA, +ssRNA) ===", flush=True)
+    print("\n=== 2. THREE COMPLETE ORTHORNAVIRAE PHYLA (856 SEQS, ZERO DROPPED) ===", flush=True)
     phyla_summary = []
-    phyla_comp_rows = []
+    comp_rows = []
     for phylum, genome_class in [
         ("duplornaviricota", "dsRNA"),
         ("negarnaviricota", "-ssRNA"),
         ("kitrinoviricota", "+ssRNA"),
     ]:
-        fa = os.path.join(COHORT_DIR, f"{phylum}.dedup_msa.fasta")
-        dt, ledger, ref_m, tinfo, hnex, _ = run_squint(phylum, fa, trim_x=True, eval_ref=False)
-        row = summarize_ledger(phylum, "trim_terminal_x", dt, ledger, ref_m, tinfo)
-        row["genome_class"] = genome_class
-        tot, pure = 0, 0
-        for c in ledger["components"]:
+        fa = os.path.join(COHORT_DIR, f"{phylum}.sanitized_msa.fasta")
+        dt, ledger, tinfo, hnex, jout = run_squint(phylum, fa, trim_x=True)
+        comps = ledger["components"]
+        true_lbls, pred_lbls = [], []
+        sub_true_lbls = []
+        for c in comps:
+            cid = c["component_id"]
             ids = c["sequence_ids"]
             cnt = Counter(taxon_label(phylum, s) for s in ids)
             maj_lbl, maj_n = cnt.most_common(1)[0]
-            tot += len(ids)
-            pure += maj_n
             gf = c["num_global_fine_cols"]
             cl = c["num_clade_local_cols"]
-            phyla_comp_rows.append({
+            for s in ids:
+                tl = taxon_label(phylum, s)
+                true_lbls.append(tl)
+                pred_lbls.append(cid)
+                if phylum == "negarnaviricota":
+                    sub_true_lbls.append(NEGARNA_SUBPHYLUM.get(tl, tl))
+            comp_rows.append({
                 "cohort": phylum,
-                "comp_id": c["component_id"],
+                "comp_id": cid,
                 "num_seqs": len(ids),
                 "global_fine_cols": gf,
                 "clade_local_cols": cl,
@@ -170,41 +228,82 @@ def main():
                 "purity_pct": round(100.0 * maj_n / len(ids), 1),
                 "composition_json": json.dumps(dict(cnt)),
             })
-        row["purity_pct"] = round(100.0 * pure / max(1, tot), 2)
+        cm = clustering_metrics(true_lbls, pred_lbls)
+        max_cl_gf = max((r["cl_gf_ratio"] for r in comp_rows if r["cohort"] == phylum and r["global_fine_cols"] > 0), default=0.0)
+        tot_hb = sum(len(c["horizon_bubbles"]) for c in comps)
+        row = {
+            "cohort": phylum,
+            "genome_class": genome_class,
+            "num_sequences": ledger["num_sequences"],
+            "runtime_s": round(dt, 3),
+            "num_components": ledger["num_homology_components"],
+            "singletons": sum(1 for c in comps if len(c["sequence_ids"]) == 1),
+            "total_cols": sum(c["num_columns"] for c in comps),
+            "global_fine_cols": sum(c["num_global_fine_cols"] for c in comps),
+            "clade_local_cols": sum(c["num_clade_local_cols"] for c in comps),
+            "horizon_bubbles": tot_hb,
+            "compression_pct": round(100.0 * ledger["net_cohort_gain_nats"] / max(1e-9, ledger["raw_null_cohort_nats"]), 2),
+            "max_cl_gf_ratio": max_cl_gf,
+            **cm,
+        }
+        if phylum == "negarnaviricota":
+            sub_cm = clustering_metrics(sub_true_lbls, pred_lbls)
+            row["subphylum_purity_pct"] = sub_cm["purity_pct"]
+            row["subphylum_ari"] = sub_cm["ari"]
+            row["subphylum_nmi"] = sub_cm["nmi"]
+            row["subphylum_v_measure"] = sub_cm["v_measure"]
         phyla_summary.append(row)
+        sub_s = f" | subphylum: pur={row['subphylum_purity_pct']:.1f}% ARI={row['subphylum_ari']:.3f}" if phylum == "negarnaviricota" else ""
         print(
-            f"  {phylum:18s} ({genome_class:6s}, N={row['num_sequences']:3d}) {dt:6.2f}s | "
-            f"comps={row['num_components']:2d} | purity={row['purity_pct']:5.1f}% | "
-            f"saved={row['compression_pct']:4.1f}% | HB={row['horizon_bubbles']}",
+            f"  {phylum:18s} ({genome_class:6s}, N={row['num_sequences']:3d}) {dt:6.2f}s | comps={row['num_components']:2d} | "
+            f"Pur={row['purity_pct']:5.1f}% ARI={row['ari']:+.3f} NMI={row['nmi']:.3f} V={row['v_measure']:.3f} | "
+            f"HB={tot_hb:4d} maxCL/GF={max_cl_gf:.1f}x{sub_s}",
             flush=True,
         )
 
-    print("\n=== 3. BLIND POOLS & DECOY SPECIFICITY CALIBRATION ===", flush=True)
+    print("\n=== 3. BLIND POOLS & UPGRADED 88-SEQ DECOY CALIBRATION (SQUINT vs MAFFT) ===", flush=True)
     pool_summary = []
     for pool in ("mixed_5groups_blind", "dark_5clusters_blind", "decoy_calibration_pool"):
         fa = os.path.join(COHORT_DIR, f"{pool}.fasta")
-        dt, ledger, ref_m, tinfo, hnex, _ = run_squint(pool, fa, trim_x=True, eval_ref=False)
-        row = summarize_ledger(pool, "trim_terminal_x", dt, ledger, ref_m, tinfo)
-        tot, pure = 0, 0
-        decoy_false_merges = 0
-        decoy_total = 0
-        for c in ledger["components"]:
+        dt, ledger, tinfo, hnex, jout = run_squint(pool, fa, trim_x=True)
+        comps = ledger["components"]
+        true_lbls, pred_lbls = [], []
+        decoy_stats = {
+            "non_rdrp_total": 0, "non_rdrp_merged_with_rdrp": 0,
+            "rev_total": 0, "rev_merged_with_rdrp": 0,
+            "shuf_total": 0, "shuf_merged_with_rdrp": 0, "shuf_singletons": 0,
+        }
+        for c in comps:
+            cid = c["component_id"]
             ids = c["sequence_ids"]
             cnt = Counter(taxon_label(pool, s) for s in ids)
             maj_lbl, maj_n = cnt.most_common(1)[0]
-            tot += len(ids)
-            pure += maj_n
-            if pool == "decoy_calibration_pool":
-                for s in ids:
-                    if s.startswith("DECOY_"):
-                        decoy_total += 1
-                        if len(ids) > 1:
-                            decoy_false_merges += 1
             gf = c["num_global_fine_cols"]
             cl = c["num_clade_local_cols"]
-            phyla_comp_rows.append({
+            has_real_rdrp = any(
+                not (s.startswith("DECOY_") or s.startswith("NON_RDRP_")) for s in ids
+            )
+            for s in ids:
+                true_lbls.append(taxon_label(pool, s))
+                pred_lbls.append(cid)
+                if pool == "decoy_calibration_pool":
+                    if s.startswith("NON_RDRP_"):
+                        decoy_stats["non_rdrp_total"] += 1
+                        if has_real_rdrp:
+                            decoy_stats["non_rdrp_merged_with_rdrp"] += 1
+                    elif s.startswith("DECOY_REV"):
+                        decoy_stats["rev_total"] += 1
+                        if has_real_rdrp:
+                            decoy_stats["rev_merged_with_rdrp"] += 1
+                    elif s.startswith("DECOY_SHUF"):
+                        decoy_stats["shuf_total"] += 1
+                        if has_real_rdrp:
+                            decoy_stats["shuf_merged_with_rdrp"] += 1
+                        if len(ids) == 1:
+                            decoy_stats["shuf_singletons"] += 1
+            comp_rows.append({
                 "cohort": pool,
-                "comp_id": c["component_id"],
+                "comp_id": cid,
                 "num_seqs": len(ids),
                 "global_fine_cols": gf,
                 "clade_local_cols": cl,
@@ -217,24 +316,53 @@ def main():
                 "purity_pct": round(100.0 * maj_n / len(ids), 1),
                 "composition_json": json.dumps(dict(cnt)),
             })
-        row["purity_pct"] = round(100.0 * pure / max(1, tot), 2)
+        cm = clustering_metrics(true_lbls, pred_lbls)
+        max_cl_gf = max((r["cl_gf_ratio"] for r in comp_rows if r["cohort"] == pool and r["global_fine_cols"] > 0), default=0.0)
+        tot_hb = sum(len(c["horizon_bubbles"]) for c in comps)
+        row = {
+            "cohort": pool,
+            "genome_class": "mixed",
+            "num_sequences": ledger["num_sequences"],
+            "runtime_s": round(dt, 3),
+            "num_components": ledger["num_homology_components"],
+            "singletons": sum(1 for c in comps if len(c["sequence_ids"]) == 1),
+            "total_cols": sum(c["num_columns"] for c in comps),
+            "global_fine_cols": sum(c["num_global_fine_cols"] for c in comps),
+            "clade_local_cols": sum(c["num_clade_local_cols"] for c in comps),
+            "horizon_bubbles": tot_hb,
+            "compression_pct": round(100.0 * ledger["net_cohort_gain_nats"] / max(1e-9, ledger["raw_null_cohort_nats"]), 2),
+            "max_cl_gf_ratio": max_cl_gf,
+            **cm,
+        }
         if pool == "decoy_calibration_pool":
-            row["decoy_total"] = decoy_total
-            row["decoy_false_merges"] = decoy_false_merges
-            row["decoy_specificity_pct"] = round(100.0 * (decoy_total - decoy_false_merges) / max(1, decoy_total), 2)
+            tot_neg = decoy_stats["non_rdrp_total"] + decoy_stats["rev_total"] + decoy_stats["shuf_total"]
+            tot_fp = decoy_stats["non_rdrp_merged_with_rdrp"] + decoy_stats["rev_merged_with_rdrp"] + decoy_stats["shuf_merged_with_rdrp"]
+            row.update(decoy_stats)
+            row["total_decoys"] = tot_neg
+            row["real_vs_decoy_false_merges"] = tot_fp
+            row["real_vs_decoy_specificity_pct"] = round(100.0 * (tot_neg - tot_fp) / max(1, tot_neg), 2)
+            row["shuf_singleton_pct"] = round(100.0 * decoy_stats["shuf_singletons"] / max(1, decoy_stats["shuf_total"]), 2)
+            # Also run MAFFT --auto on decoy_calibration_pool to illustrate force-alignment failure
+            dt_md, _, m_cols_d, _ = run_mafft(pool, fa, mode="auto")
+            row["mafft_force_aligned_cols"] = m_cols_d
+            row["mafft_runtime_s"] = round(dt_md, 3)
+            print(
+                f"  {pool:24s} (N={row['num_sequences']:3d}) {dt:5.2f}s | comps={row['num_components']:2d} | "
+                f"Real-vs-Decoy FP={tot_fp}/{tot_neg} (spec={row['real_vs_decoy_specificity_pct']:.1f}%) | "
+                f"NonRdRp FP={decoy_stats['non_rdrp_merged_with_rdrp']}/{decoy_stats['non_rdrp_total']} | "
+                f"Shuf sing={decoy_stats['shuf_singletons']}/{decoy_stats['shuf_total']} | "
+                f"MAFFT force-aligned all 88 seqs into 1 MSA ({m_cols_d} cols, {dt_md:.2f}s)",
+                flush=True,
+            )
+        else:
+            print(
+                f"  {pool:24s} (N={row['num_sequences']:3d}) {dt:5.2f}s | comps={row['num_components']:2d} | "
+                f"Pur={row['purity_pct']:5.1f}% ARI={row['ari']:+.3f} NMI={row['nmi']:.3f} V={row['v_measure']:.3f} | "
+                f"HB={tot_hb} maxCL/GF={max_cl_gf:.1f}x",
+                flush=True,
+            )
         pool_summary.append(row)
-        extra = (
-            f" | decoy_specificity={row['decoy_specificity_pct']:.1f}% ({decoy_total - decoy_false_merges}/{decoy_total} isolated)"
-            if pool == "decoy_calibration_pool"
-            else ""
-        )
-        print(
-            f"  {pool:24s} (N={row['num_sequences']:3d}) {dt:5.2f}s | comps={row['num_components']:2d} | "
-            f"purity={row['purity_pct']:5.1f}%{extra}",
-            flush=True,
-        )
 
-    # Save CSVs & JSON
     def write_csv(path, rows):
         if not rows:
             return
@@ -248,26 +376,25 @@ def main():
             w.writeheader()
             w.writerows(rows)
 
-    write_csv(os.path.join(TABLES_DIR, "01_trimx_ablation.csv"), ablation_rows)
+    write_csv(os.path.join(TABLES_DIR, "01_controlled_aligner_benchmark.csv"), ablation_rows)
     write_csv(os.path.join(TABLES_DIR, "01_phyla_and_pools_summary.csv"), phyla_summary + pool_summary)
-    write_csv(os.path.join(TABLES_DIR, "01_component_breakdown.csv"), phyla_comp_rows)
-
+    write_csv(os.path.join(TABLES_DIR, "01_component_breakdown.csv"), comp_rows)
     with open(os.path.join(TABLES_DIR, "01_core_benchmarks.json"), "w") as f:
         json.dump(
             {
-                "ablation": ablation_rows,
+                "provenance": collect_provenance(),
+                "aligner_benchmark": ablation_rows,
                 "phyla": phyla_summary,
                 "pools": pool_summary,
-                "components": phyla_comp_rows,
+                "components": comp_rows,
             },
             f,
             indent=2,
         )
 
-    # Copy compact representative .hnex archives into results/archives/
     for rep in ("birnaviridae", "permutotetraviridae", "insthoviricetes", "duplornaviricota", "mixed_5groups_blind"):
         shutil.copy2(os.path.join(WORK_DIR, f"{rep}.hnex"), os.path.join(ARCHIVES_DIR, f"{rep}.hnex"))
-    print("\nSaved core benchmark tables and representative .hnex archives.", flush=True)
+    print("\nSaved v2 core, MAFFT, phylum, and decoy benchmark tables.", flush=True)
 
 
 if __name__ == "__main__":

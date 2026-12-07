@@ -1,0 +1,16 @@
+split,profile_mode,n_real,n_real_correct,n_real_unassigned,accuracy_pct,n_decoy,n_decoy_rejected,decoy_specificity_pct,mean_true_gain_nats,median_true_gain_nats
+0,ancestral_root,20,17,3,85.0,25,25,100.0,138.88,89.67
+0,extant_median_len,20,16,4,80.0,25,25,100.0,122.93,138.75
+0,extant_best_of_3,20,20,0,100.0,25,25,100.0,169.57,178.56
+1,ancestral_root,20,17,3,85.0,25,25,100.0,137.66,103.86
+1,extant_median_len,20,18,2,90.0,25,25,100.0,128.02,145.38
+1,extant_best_of_3,20,20,0,100.0,25,25,100.0,195.36,212.15
+2,ancestral_root,20,16,4,80.0,25,25,100.0,148.51,158.31
+2,extant_median_len,20,17,3,85.0,25,25,100.0,148.37,165.12
+2,extant_best_of_3,20,20,0,100.0,25,25,100.0,178.06,204.58
+3,ancestral_root,20,18,2,90.0,25,25,100.0,147.66,97.56
+3,extant_median_len,20,17,3,85.0,25,25,100.0,104.51,122.86
+3,extant_best_of_3,20,19,1,95.0,25,25,100.0,177.51,176.24
+4,ancestral_root,20,19,1,95.0,25,23,92.0,134.24,103.59
+4,extant_median_len,20,16,4,80.0,25,25,100.0,111.4,115.19
+4,extant_best_of_3,20,20,0,100.0,25,25,100.0,191.17,196.66

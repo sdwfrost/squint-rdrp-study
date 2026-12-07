@@ -1,88 +1,88 @@
 >u17209|Kitrinoviricota_Flasuviricetes_._._._. island=17 comp=0 scale=GlobalFine clade=N42 pos=89..115 cols=3090..3311 p_core=0.7986
 ------------------YTKMEMSDLE---------------GDD-----------------------------------------------------------------
->serratus|v41610-phylum:.,class:.,order:.,family:.,genus:.,species:. island=17 comp=0 scale=GlobalFine clade=N42 pos=87..97 cols=3090..3311 p_core=0.7986
+>serratus|v41610-phylum:._class:._order:._family:._genus:._species:. island=17 comp=0 scale=GlobalFine clade=N42 pos=87..97 cols=3090..3311 p_core=0.7986
 --------------------------------------HIMVMGDD-CV---I----------------------------------------------------------
->serratus|v91827-phylum:.,class:.,order:.,family:.,genus:.,species:. island=17 comp=0 scale=GlobalFine clade=N42 pos=75..100 cols=3090..3311 p_core=0.7986
+>serratus|v91827-phylum:._class:._order:._family:._genus:._species:. island=17 comp=0 scale=GlobalFine clade=N42 pos=75..100 cols=3090..3311 p_core=0.7986
 ------------------FARAKMSELE--------H-RLLINGDD-SV---I----------------------------------------------------------
->serratus|v171924-phylum:.,class:.,order:.,family:.,genus:.,species:. island=17 comp=0 scale=GlobalFine clade=N42 pos=75..100 cols=3090..3311 p_core=0.7986
+>serratus|v171924-phylum:._class:._order:._family:._genus:._species:. island=17 comp=0 scale=GlobalFine clade=N42 pos=75..100 cols=3090..3311 p_core=0.7986
 ------------------CCLAVAARTK--------F-DMLVDGDN-AV---I----------------------------------------------------------
->serratus|v245913-phylum:.,class:.,order:.,family:.,genus:.,species:. island=17 comp=0 scale=GlobalFine clade=N42 pos=129..131 cols=3090..3311 p_core=0.7986
+>serratus|v245913-phylum:._class:._order:._family:._genus:._species:. island=17 comp=0 scale=GlobalFine clade=N42 pos=129..131 cols=3090..3311 p_core=0.7986
 -------------------------------------------GDD-----------------------------------------------------------------
->YP_009509004.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=303..317 cols=3090..3311 p_core=0.7986
+>YP_009509004.1_putative_NS5B__Theiler_s_disease-associated_virus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=303..317 cols=3090..3311 p_core=0.7986
 ------------------------------------P-SFLIHGDD-CV---IIAE-------------------------------------------------------
->YP_009552082.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=246..293 cols=3090..3311 p_core=0.7986
+>YP_009552082.1_hypothetical_polyprotein__Diatom_colony_associated_ssRNA_virus_1_ island=17 comp=0 scale=GlobalFine clade=N42 pos=246..293 cols=3090..3311 p_core=0.7986
 ------RI--------------------PPEYVMNR-VDLLVEGDD-GI---IVCEVEDAEAIMAMRNAVYHEAGFPQT--------------------------------
->YP_009679023.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=315..346 cols=3090..3311 p_core=0.7986
+>YP_009679023.1_RNA-dependent_RNA_polymerase_NS5B__Hepacivirus_L_ island=17 comp=0 scale=GlobalFine clade=N42 pos=315..346 cols=3090..3311 p_core=0.7986
 ------------------------------------A-SFLIHGDD-CL---VIAE-D--------------------------S--A-----------RK--R---F--A
->AAA64561.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=378..380 cols=3090..3311 p_core=0.7986
+>AAA64561.1_C__prM__M__E__NS1__NS2A__NS2B__NS3__NS4A__NS4B__and_NS5_polyprotein__Japanese_encephalitis_virus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=378..380 cols=3090..3311 p_core=0.7986
 -------------------------------------------GDD-----------------------------------------------------------------
->AVM87252.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=318..350 cols=3090..3311 p_core=0.7986
+>AVM87252.1_polyprotein__Guangxi_chinese_leopard_gecko_hepacivirus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=318..350 cols=3090..3311 p_core=0.7986
 ------------------------------------F-TLTICGDD-LQ---IITE-------------------------------R-----------NL--M---L--R
->AYV99177.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=302..322 cols=3090..3311 p_core=0.7986
+>AYV99177.1_polyprotein__Bat_pestivirus_BtSkPestV1/GX2017_ island=17 comp=0 scale=GlobalFine clade=N42 pos=302..322 cols=3090..3311 p_core=0.7986
 ------NL--------------------PLRAAWSA-VKFHVCGDD-GF--------------------------------------------------------------
->ADI58379.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=311..330 cols=3090..3311 p_core=0.7986
+>ADI58379.1_non-structural_protein_NS5b__partial__Hepacivirus_C_ island=17 comp=0 scale=GlobalFine clade=N42 pos=311..330 cols=3090..3311 p_core=0.7986
 ------------------------------------P-DFLVCGDD-QV---VVAE-D--------------------------D--------------------------
->AVM87552.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=345..370 cols=3090..3311 p_core=0.7986
+>AVM87552.1_polyprotein__partial__Wenling_pestilike_virus_2_ island=17 comp=0 scale=GlobalFine clade=N42 pos=345..370 cols=3090..3311 p_core=0.7986
 -----------------------------------EY-SV-ACGDD-VV---VIGEAGSIES-L-A---------------------------------------------
->NP_658908.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=362..364 cols=3090..3311 p_core=0.7986
+>NP_658908.1_polyprotein__Tamana_bat_virus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=362..364 cols=3090..3311 p_core=0.7986
 -------------------------------------------GDD-----------------------------------------------------------------
->AWM96387.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=312..325 cols=3090..3311 p_core=0.7986
+>AWM96387.1_polyprotein__Hepacivirus_sp._ island=17 comp=0 scale=GlobalFine clade=N42 pos=312..325 cols=3090..3311 p_core=0.7986
 ------------------------------------D-K--IQGDD-VT---MVME-------------------------------------------------------
->ALL52916.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=334..336 cols=3090..3311 p_core=0.7986
+>ALL52916.1_NS5-like_protein__Wuhan_cricket_virus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=334..336 cols=3090..3311 p_core=0.7986
 -------------------------------------------GDD-----------------------------------------------------------------
->QHD64751.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=348..350 cols=3090..3311 p_core=0.7986
+>QHD64751.1_NS5__Plasmopara_viticola_associated_Jingman-like_virus_1_ island=17 comp=0 scale=GlobalFine clade=N42 pos=348..350 cols=3090..3311 p_core=0.7986
 -------------------------------------------GDD-----------------------------------------------------------------
->BAM99939.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=337..378 cols=3090..3311 p_core=0.7986
+>BAM99939.1_hypothetical_polyprotein__partial__Gentian_Kobushoassociated_virus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=337..378 cols=3090..3311 p_core=0.7986
 PKYKKL--YLHRISHISD-------------------------GDDN-LHFG---------------------------SKEDIEKFD-----------KNGPM---LLER
->AVM87613.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=295..326 cols=3090..3311 p_core=0.7986
+>AVM87613.1_polyprotein__partial__Chinese_softshell_turtle_hepacivirus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=295..326 cols=3090..3311 p_core=0.7986
 ------------------------------------A-TLLVNGDD-VV---MIFD-D--------------------------VA-R-----------EK--K---L--C
->YP_009179224.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=383..419 cols=3090..3311 p_core=0.7986
+>YP_009179224.1_polyprotein__Gamboa_mosquito_virus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=383..419 cols=3090..3311 p_core=0.7986
 -----Y--EGTLLSLAGD-------------------------GDDV-ILIG---------------------------SE-------HLINRLINALE----EPLL---R
->QCH00711.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=357..359 cols=3090..3311 p_core=0.7986
+>QCH00711.1_polyprotein__Southern_pygmy_squid_flavivirus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=357..359 cols=3090..3311 p_core=0.7986
 -------------------------------------------GDD-----------------------------------------------------------------
->QBP37018.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=327..367 cols=3090..3311 p_core=0.7986
+>QBP37018.1_putative_polyprotein__Lampyris_noctiluca_flavivirus_1_ island=17 comp=0 scale=GlobalFine clade=N42 pos=327..367 cols=3090..3311 p_core=0.7986
 -KWKKY--YIREMSNIAD-------------------------GDDN-VHFA---------------------------EEKLINLIN-----------TQGIQ---FLKR
->AUW64508.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=305..319 cols=3090..3311 p_core=0.7986
+>AUW64508.1_polyprotein__Human_hepegivirus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=305..319 cols=3090..3311 p_core=0.7986
 ------------------------------------I-GLLIHGDD-TL---IITE-------------------------------------------------------
->AVM87254.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=277..296 cols=3090..3311 p_core=0.7986
+>AVM87254.1_polyprotein__Xiamen_sepia_Stingray_hepacivirus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=277..296 cols=3090..3311 p_core=0.7986
 ------------------------------------H-KILVSGDD-CL---VLME-D--------------------------E--------------------------
->QJU12405.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=352..354 cols=3090..3311 p_core=0.7986
+>QJU12405.1_polyprotein__Salmon_flavivirus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=352..354 cols=3090..3311 p_core=0.7986
 -------------------------------------------GDD-----------------------------------------------------------------
->QHD25538.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=309..325 cols=3090..3311 p_core=0.7986
+>QHD25538.1_polyprotein__Jogalong_virus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=309..325 cols=3090..3311 p_core=0.7986
 ------------------------------------Y-RLMVNGDD-CV---VIFD-E-----------------------------------------------------
->AHZ31740.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=338..340 cols=3090..3311 p_core=0.7986
+>AHZ31740.1_NS5-like_protein__Jingmen_tick_virus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=338..340 cols=3090..3311 p_core=0.7986
 -------------------------------------------GDD-----------------------------------------------------------------
->AVM87556.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=264..295 cols=3090..3311 p_core=0.7986
+>AVM87556.1_polyprotein__partial__Nanhai_ghost_shark_hepacivirus_1_ island=17 comp=0 scale=GlobalFine clade=N42 pos=264..295 cols=3090..3311 p_core=0.7986
 ------------------------------------P-KMMVCGDD-CI---VVCE-D--------------------------H--A-----------AT--N---L--I
->AVM87555.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=268..279 cols=3090..3311 p_core=0.7986
+>AVM87555.1_polyprotein__partial__Wenling_moray_eel_hepacivirus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=268..279 cols=3090..3311 p_core=0.7986
 ------------------------------------Y-AFVVSGDD-CL---I----------------------------------------------------------
->AVM87255.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=272..286 cols=3090..3311 p_core=0.7986
+>AVM87255.1_polyprotein__Western_African_lungfish_hepacivirus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=272..286 cols=3090..3311 p_core=0.7986
 ------------------------------------P-RFMVNGDD-CV---VIAE-------------------------------------------------------
->BBV14762.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=329..370 cols=3090..3311 p_core=0.7986
+>BBV14762.1_polyprotein__partial__Barley_aphid_RNA_virus_9_ island=17 comp=0 scale=GlobalFine clade=N42 pos=329..370 cols=3090..3311 p_core=0.7986
 ---KKF--EFGVIPLLVD-------------------------GDDV-VIIS---------------------------TR-------R----------NGSYQWLS---C
->QHA33723.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=304..343 cols=3090..3311 p_core=0.7986
+>QHA33723.1_polyprotein__partial__Atrato_Flavi-like_virus_1_ island=17 comp=0 scale=GlobalFine clade=N42 pos=304..343 cols=3090..3311 p_core=0.7986
 --WKEF--NVTRISVVCD-------------------------GDDV-LLFG---------------------------TPEDIALFK-----------TNGIP---FIEA
->YP_009388303.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=277..318 cols=3090..3311 p_core=0.7986
+>YP_009388303.1_polyprotein__Apis_flavivirus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=277..318 cols=3090..3311 p_core=0.7986
 SHWKTY--YVRRVSHVAD-------------------------GDDN-IHFG---------------------------SADDIKMLD-----------KNGSL---FLER
->ATY35190.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=320..322 cols=3090..3311 p_core=0.7986
+>ATY35190.1_polyprotein__Cyclopterus_lumpus_virus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=320..322 cols=3090..3311 p_core=0.7986
 -------------------------------------------GDD-----------------------------------------------------------------
->AVM87248.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=299..313 cols=3090..3311 p_core=0.7986
+>AVM87248.1_polyprotein__Wenzhou_pestilike_virus_1_ island=17 comp=0 scale=GlobalFine clade=N42 pos=299..313 cols=3090..3311 p_core=0.7986
 -----------------------------------RI-KF-VCGDD-AV---LVG--------------------------------------------------------
->YP_009179220.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=298..339 cols=3090..3311 p_core=0.7986
+>YP_009179220.1_polyprotein__Xingshan_cricket_virus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=298..339 cols=3090..3311 p_core=0.7986
 PKIKTI--EVMRIPVLAD-------------------------GDDQ-QIIT---------------------------EV-------NVAARITEHLP--------HMRE
->YP_009179223.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=299..335 cols=3090..3311 p_core=0.7986
+>YP_009179223.1_polyprotein__Shuangao_lacewing_virus_2_ island=17 comp=0 scale=GlobalFine clade=N42 pos=299..335 cols=3090..3311 p_core=0.7986
 -----I--EIPRIPSISD-------------------------GDDT-VIFS---------------------------DP-------ATIQLLIEQLE----PVLL---Q
->AVM87250.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=295..297 cols=3090..3311 p_core=0.7986
+>AVM87250.1_polyprotein__Wenzhou_shark_flavivirus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=295..297 cols=3090..3311 p_core=0.7986
 -------------------------------------------GDD-----------------------------------------------------------------
->YP_009179225.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=301..339 cols=3090..3311 p_core=0.7986
+>YP_009179225.1_polyprotein__Shayang_fly_virus_4_ island=17 comp=0 scale=GlobalFine clade=N42 pos=301..339 cols=3090..3311 p_core=0.7986
 ---KIY--EVTRIPQFSD-------------------------GDDT-VILT---------------------------TR-------R--------------EELA---I
->QHD64738.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=275..322 cols=3090..3311 p_core=0.7986
+>QHD64738.1_RdRp__Plasmopara_viticola_associated_flavilike_virus_1_ island=17 comp=0 scale=GlobalFine clade=N42 pos=275..322 cols=3090..3311 p_core=0.7986
 ------NM--------------------TLDECRSK-IWRLVCGDD-FV---GVCPASYVPALRRSYGMVSRDLGFPLK--------------------------------
->QNM37798.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=250..289 cols=3090..3311 p_core=0.7986
+>QNM37798.1_hypothetical_protein__Frankliniella_occidentalis_flavi-like_virus_1_ island=17 comp=0 scale=GlobalFine clade=N42 pos=250..289 cols=3090..3311 p_core=0.7986
 --FKRI--YITRITNFND-------------------------GDDN-VHFG---------------------------HIEDLNALN-----------TKGVK---FIER
->YP_009028573.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=263..297 cols=3090..3311 p_core=0.7986
+>YP_009028573.1_polyprotein__Soybean_cyst_nematode_virus_5_ island=17 comp=0 scale=GlobalFine clade=N42 pos=263..297 cols=3090..3311 p_core=0.7986
 ---------LHRVTHFCD-------------------------GDDN-LHIG---------------------------FAPDIEAMA-----------SSAPT---FMTR
->QNS31061.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=294..296 cols=3090..3311 p_core=0.7986
+>QNS31061.1_putative_NS5-like_protein__Thrips_tabaci_associated_jingmen-like_virus_1_ island=17 comp=0 scale=GlobalFine clade=N42 pos=294..296 cols=3090..3311 p_core=0.7986
 -------------------------------------------GDD-----------------------------------------------------------------
->AVM87249.1 island=17 comp=0 scale=GlobalFine clade=N42 pos=177..208 cols=3090..3311 p_core=0.7986
+>AVM87249.1_polyprotein__Xiamen_fanray_pesti-like_virus_ island=17 comp=0 scale=GlobalFine clade=N42 pos=177..208 cols=3090..3311 p_core=0.7986
 -----------------------------------SF-DV-CCGDD-AF---VVMEEEHLEL-LTVQAELYR---------------------------------------

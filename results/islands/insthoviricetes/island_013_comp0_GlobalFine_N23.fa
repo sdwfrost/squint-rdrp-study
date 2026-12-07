@@ -1,0 +1,50 @@
+>u12994|Negarnaviricota_Insthoviricetes_._._._. island=13 comp=0 scale=GlobalFine clade=N23 pos=112..157 cols=2018..2384 p_core=0.7470
+----------------------------------------------------------------------------YVKSPFGMLMGMHN--AMSSTLG-I---------------------I---------------AT---------GY----------GTLRSSDD-----------SMT-----------------
+>u24994|Negarnaviricota_Insthoviricetes_Articulavirales_._._. island=13 comp=0 scale=GlobalFine clade=N23 pos=104..153 cols=2018..2384 p_core=0.7470
+---------------------------------------------------F--ILK------------------------YGMLMGMLNFT--STLVA-LCA---------------------NLVEGDTHAAILS--------------------------MESSDD-----------FMI-----------------
+>serratus|v222706-phylum:Negarnaviricota_class:Insthoviricetes_order:Articulavirales_family:Orthomyxoviridae_genus:._species:. island=13 comp=0 scale=GlobalFine clade=N23 pos=90..166 cols=2018..2384 p_core=0.7470
+----------------MKGLMRKLDFTKIKAIPFP-----------------AYLCR------------------------PGMLMGSFN--GGSTLYA-VTAFKVIRALIEEKLDVVVSLR------------------------------------------ESSDDFEA----------------------------
+>pdb|4WSB|B_Chain_B__RNAdirected_RNA_polymerase_catalytic_subunit island=13 comp=0 scale=GlobalFine clade=N23 pos=274..361 cols=2018..2384 p_core=0.7470
+LRTQISAENLRYFNE------------------------------------------DTKKKIEKIRHLMV---EGTASLSPGMMMGMFN--MLSTVLG-V---------------------S---------------VL-NLR-------------TYWWDGLQSSDD-----------FAL---------------II
+>AED98371.1_PB1__partial__Jos_virus_ island=13 comp=0 scale=GlobalFine clade=N23 pos=273..342 cols=2018..2384 p_core=0.7470
+--------------------------------------EFDELIPNITGEN-DIACR------------------------LGMFMGMFN--LSSTLLA-L---------------------IS---------------VE---EI---------------AHVESSDD-----------FIH-FFYAKSHEDMFKQA--
+>AVM87618.1_PB1__partial__Yancheng_orthomyxolike_virus_ island=13 comp=0 scale=GlobalFine clade=N23 pos=342..386 cols=2018..2384 p_core=0.7470
+----------------------------------------------------------------------------TVRCPVGMLMGMSN--KASTL-------------------------VG--------------------------------------KLQSSDDLVLVTKSK-----------------------
+>AJG39085.1_PB1__Jiujie_Fly_Virus_ island=13 comp=0 scale=GlobalFine clade=N23 pos=252..312 cols=2018..2384 p_core=0.7470
+----------------------------------------------------------TQEWYK-------SDC---LYSPYGMLMGMLN--AGSTTYG-L---------------------VP-------------I----------------------LTCIRSSDD-----------SIT---------------LF
+>AVM87635.1_PB1__Wenling_hagfish_influenza_virus_ island=13 comp=0 scale=GlobalFine clade=N23 pos=290..363 cols=2018..2384 p_core=0.7470
+---------------K-------------------LTK-LDKCLG---GDSI--W------------------------LPCGMLMGMYN--MFSTING-I---------------------LPPMLPDKRYEYRYL-------------------------GMQSSDDYTVTAQGTDVR--------------------
+>AVM87616.1_PB1__Wenling_orthomyxolike_virus_1_ island=13 comp=0 scale=GlobalFine clade=N23 pos=303..349 cols=2018..2384 p_core=0.7470
+----------------------------------------------------------------------------TVRLPSGMLMGMLN--KGSTLQG-L---------------------LG-----------FA-------------------------KLQSSDD-----------FIA-VYESR-----------
+>AVM87639.1_PB1__Wuhan_carp_Isavirus_1_ island=13 comp=0 scale=GlobalFine clade=N23 pos=270..338 cols=2018..2384 p_core=0.7470
+-----------------KDSFKEKNKKLIEEMVFD------------------------------------E--EGYMRCFRGMLMGMANYC---TTVAT----------------------------------------------AASSFCFTEGT---VMTVQSSDD-----------FVT-LSI-------------
+>AWU49720.1_polymerase_basic_protein_1__partial__Zambezi_tick_virus_1_ island=13 comp=0 scale=GlobalFine clade=N23 pos=283..353 cols=2018..2384 p_core=0.7470
+--------CVPMMND------------------------------------------KTKEWFLKASHHIE---EGYLKAPYGMLMGMLN--ATSTTMV-L---------------------A---------------TV-N-------------------KSARSSDD-----------SMT---------------VF
+>ASM94088.1_putative_polymerase_PB1_subunit__Barns_Ness_dog_whelk_orthomyxolike_virus_1_ island=13 comp=0 scale=GlobalFine clade=N23 pos=292..354 cols=2018..2384 p_core=0.7470
+---------------------------------------------------------------------VD-DS---IRLPVGMVMGMAN--KASTLHG-I---------------------IC-------------S------------------------KLQSSDD-----------FVQQ---SKAYAAAAVRY--
+>Hainan_orthomyxo-like_virus_1 island=13 comp=0 scale=GlobalFine clade=N23 pos=369..432 cols=2018..2384 p_core=0.7470
+----------------------------------------------------------NQEWFR-------D--EDYLKSSPGFLMGMLN--AASTTIG-L---------------------------------------------LL-GY------TSWVKCLRSSDD-----------SMT---------------VF
+>Hainan_orthomyxo-like_virus_2 island=13 comp=0 scale=GlobalFine clade=N23 pos=350..419 cols=2018..2384 p_core=0.7470
+--------NLHRFNK------------------------------------------ETREWMEKCLPFMD---NGYLRAPNGMLMGMHN--ALSTTVA-L---------------------------------------------SA---------------LRSSDD-----------STT---------------VY
+>Xinjiang_orthomyxo-like_virus_5 island=13 comp=0 scale=GlobalFine clade=N23 pos=338..407 cols=2018..2384 p_core=0.7470
+--------KLSFYNK------------------------------------------KTQEWF-KPLFPLD---GIYINSSGGMLMGMHN--GLSTTVG-L---------------------V--------------------------------------CTLRSSDD-----------AMT---------------LY
+>AJG39096.1_PB1__Wuhan_Mothfly_Virus_ island=13 comp=0 scale=GlobalFine clade=N23 pos=300..372 cols=2018..2384 p_core=0.7470
+--------DMCRFNS------------------------------------------KTQEWLI-------D--EGYMRASPGMLMGMMN--AGSTTLG-L---------------------L---------------SE-N-TNM-------------AIATLRSSDD-----------STT---------------LF
+>Xinjiang_orthomyxo-like_virus_1 island=13 comp=0 scale=GlobalFine clade=N23 pos=313..367 cols=2018..2384 p_core=0.7470
+----------------------------------------------------------------------------TVPLGPGMVMGMAN--IGSTLFA-L---------------------VC-------------------------------------KKLQSSDDWYG------------FTDGKNWDDSCRKY--
+>guangxi_orthomyxo-like_virus island=13 comp=0 scale=GlobalFine clade=N23 pos=314..381 cols=2018..2384 p_core=0.7470
+---------------------------------------------------Y--ILK------------------------SGMLMGMFN--GTSTLYA-IG-FRAARSAAEAE-HIAIDIR------------------------------------------QSSDDFELVAYPREAH---Q---------M------
+>QMP82367.1_polymerase_PB1__Zygentoman_orthomyxo-related_virus_OKIAV204_ island=13 comp=0 scale=GlobalFine clade=N23 pos=340..400 cols=2018..2384 p_core=0.7470
+------------------------------------------------------------------------H---YLPAPCGMLMGISN--AGSTTMG-I---------------------I---------------HVP-R------------------AYLRSSDD-----------SMI-KIEAPSQQALDAQW--
+>APG77890.1_polymerase_PB1__Hubei_orthomyxo-like_virus_2_ island=13 comp=0 scale=GlobalFine clade=N23 pos=160..225 cols=2018..2384 p_core=0.7470
+----------------------------------------------------------NQELME-------K--EGYMEASPGFLMGMLN--AASTIVG-L---------------------LP-------------D---N------------------VTTLRSSDD-----------SMS---------------VF
+>YP_009246481.1_hypothetical_protein__Tilapia_lake_virus_ island=13 comp=0 scale=GlobalFine clade=N23 pos=260..293 cols=2018..2384 p_core=0.7470
+-------------------------------------------------------C------------------------PGGMLMGMFN--AT-TL---------------------------------------------------------------------SDD-----------FIT-----------------
+>Xinjiang_orthomyxo-like_virus_2 island=13 comp=0 scale=GlobalFine clade=N23 pos=137..216 cols=2018..2384 p_core=0.7470
+GNMSYKVENLPRFNER-------------------FAKQVEWVIPRLS-----------------------D--IIYLEATDGMLMGMLN--AGSTTRG-L---------------------TP---------------V---------AY----------RQLRSSDD-----------SMT---------------LF
+>QAY29268.1_putative_PB1__partial__Bombus-associated_virus_Orth1_ island=13 comp=0 scale=GlobalFine clade=N23 pos=147..221 cols=2018..2384 p_core=0.7470
+----------------TSDNLKELDRSNIKEVNFP----------NLGGRE-VYFCK------------------------NSMLMGMFN--LGSTLFA-IQ-LK---------DHLVFQHK------------------------------------------QSSDDFE-----------S---------------IY
+>KAF6215709.1_hypothetical_protein__Apolygus_lucorum_ island=13 comp=0 scale=GlobalFine clade=N23 pos=262..342 cols=2018..2384 p_core=0.7470
+NKPPFHPDNIHHFND------------------------------------------ETRQWIE-------G--DNYLNESAGMLMGMHN--AAGTTWS-C---------------------A---------------SI---------GH---DCT---VSSLRSSDD-----------SMT---------------VF
+>QKU37010.1_RNA-dependent_RNA_polymerase_subunit_PB1__partial__Lauta_virus_ island=13 comp=0 scale=GlobalFine clade=N23 pos=71..108 cols=2018..2384 p_core=0.7470
+-------------------------------------------------------C------------------------PGGMLMGMFN--SL-----T----------------------------------------------SAASLCSR------------SDD-----------LV------------------

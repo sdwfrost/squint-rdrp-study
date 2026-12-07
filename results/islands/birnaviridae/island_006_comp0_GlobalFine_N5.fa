@@ -1,14 +1,14 @@
->AAV48842.1 island=6 comp=0 scale=GlobalFine clade=N5 pos=216..273 cols=851..917 p_core=0.9712
+>AAV48842.1_polymerase__Infectious_pancreatic_necrosis_virus_ island=6 comp=0 scale=GlobalFine clade=N5 pos=216..273 cols=851..917 p_core=0.9712
 NTWYSIDLEKGEANCTPQHMQAVMYYLLTRRWTGSPRYNPTWATFAMNVGPSMVV
->CAI74982.1 island=6 comp=0 scale=GlobalFine clade=N5 pos=221..278 cols=851..917 p_core=0.9712
+>CAI74982.1_RNA-dependant_RNA_polymerase__Tellina_virus_1_ island=6 comp=0 scale=GlobalFine clade=N5 pos=221..278 cols=851..917 p_core=0.9712
 HTWYSIDLEKGESNATPDKASAIAYHLLTRGWSGEPNFNVTWATTLLRLAPHMVV
->AAL13168.2 island=6 comp=0 scale=GlobalFine clade=N5 pos=228..283 cols=851..917 p_core=0.9712
+>AAL13168.2_putative_RNA-dependent_RNA_polymerase_VP1__Drosophila_X_virus_ island=6 comp=0 scale=GlobalFine clade=N5 pos=228..283 cols=851..917 p_core=0.9712
 --WYSIDLTKGEANCTRDVAMTTAMYLLTRGWTGTPIYNYTWAYLALYGIPYMTV
->South island=6 comp=0 scale=GlobalFine clade=N5 pos=267..323 cols=851..917 p_core=0.9712
+>South_China_Sea_birna-like_virus island=6 comp=0 scale=GlobalFine clade=N5 pos=267..323 cols=851..917 p_core=0.9712
 HDWFSLDLEKGEANATPEDAQALAYYLLTRGWSGQPNFNATWAFFLLNIAPHLIV
->QBS55242.1 island=6 comp=0 scale=GlobalFine clade=N5 pos=187..244 cols=851..917 p_core=0.9712
+>QBS55242.1_RNAdependent_RNA_polymerase__partial__Tetranychus_urticaeassociated_entomobirnavirus_ island=6 comp=0 scale=GlobalFine clade=N5 pos=187..244 cols=851..917 p_core=0.9712
 FTWFSLDLEKGEANATPEDASAAAYYMLTRGWVGAPAFNATWAFFATSVAPALAV
->CAX33878.1 island=6 comp=0 scale=GlobalFine clade=N5 pos=246..308 cols=851..917 p_core=0.9712
+>CAX33878.1_RNAdependant_RNA_polymerase__Rotifer_birnavirus_strain_Palavas_ island=6 comp=0 scale=GlobalFine clade=N5 pos=246..308 cols=851..917 p_core=0.9712
 HTWYSIDLVKAESQTVPLDGTTLAYYLLTRGHTLIPAYNVSWAYIALFVVPSLSI
->ACU32792.1 island=6 comp=0 scale=GlobalFine clade=N5 pos=241..298 cols=851..917 p_core=0.9712
+>ACU32792.1_RNAdependent_RNA_polymerase__Drosophila_melanogaster_birnavirus_SW2009a_ island=6 comp=0 scale=GlobalFine clade=N5 pos=241..298 cols=851..917 p_core=0.9712
 TDYYSLDLEKGEANATPDIAQCISYYLLTRGWIGIVGFGPTWSTFLTQIVPACIV

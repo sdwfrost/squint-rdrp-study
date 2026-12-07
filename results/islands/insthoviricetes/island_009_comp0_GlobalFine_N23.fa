@@ -1,0 +1,50 @@
+>u12994|Negarnaviricota_Insthoviricetes_._._._. island=9 comp=0 scale=GlobalFine clade=N23 pos=1..43 cols=1283..1452 p_core=0.7490
+----------------------------------------------------F-TEDNTKHNECVQ-PEA-----L---LMNYYLLSDEF------HR-------
+>u24994|Negarnaviricota_Insthoviricetes_Articulavirales_._._. island=9 comp=0 scale=GlobalFine clade=N23 pos=1..19 cols=1283..1452 p_core=0.7490
+----------------------------------------------------V-TGDNTKWNECLS-AKC-----MWI---------------------------
+>serratus|v222706-phylum:Negarnaviricota_class:Insthoviricetes_order:Articulavirales_family:Orthomyxoviridae_genus:._species:. island=9 comp=0 scale=GlobalFine clade=N23 pos=1..38 cols=1283..1452 p_core=0.7490
+----------------------------------------------------I-SGDNSKWNECLR-STA-----MG--NLVRSLFDVEYGNERTLTA-------
+>pdb|4WSB|B_Chain_B__RNAdirected_RNA_polymerase_catalytic_subunit island=9 comp=0 scale=GlobalFine clade=N23 pos=193..228 cols=1283..1452 p_core=0.7490
+AN-----------VIKKM---MAK------------STDEE----LS---YTI-TGDNTKWNENQN-PRI--------F--------------------------
+>AED98371.1_PB1__partial__Jos_virus_ island=9 comp=0 scale=GlobalFine clade=N23 pos=186..224 cols=1283..1452 p_core=0.7490
+AS---------K----------------------------------------L-SGDQEKFNECLD-PDA-----MR---------------------LMWTIFE
+>AVM87618.1_PB1__partial__Yancheng_orthomyxolike_virus_ island=9 comp=0 scale=GlobalFine clade=N23 pos=228..258 cols=1283..1452 p_core=0.7490
+--VSHQDSG----------------------LK--------------SL--SI-TADNTKWNEALD--EM-----ISE---------------------------
+>AJG39085.1_PB1__Jiujie_Fly_Virus_ island=9 comp=0 scale=GlobalFine clade=N23 pos=156..182 cols=1283..1452 p_core=0.7490
+-----------------------------------------------SLA----TEDATKWNECLA-PSC--------F-------------------IMHDVF-
+>AVM87635.1_PB1__Wenling_hagfish_influenza_virus_ island=9 comp=0 scale=GlobalFine clade=N23 pos=190..224 cols=1283..1452 p_core=0.7490
+RS-----------MVNKAWLD-------SEGLK--------------S--ACL-SGDNTKWNETQQ-PQA--------F--------------------------
+>AVM87616.1_PB1__Wenling_orthomyxolike_virus_1_ island=9 comp=0 scale=GlobalFine clade=N23 pos=193..219 cols=1283..1452 p_core=0.7490
+-S---------M---------------------------------------GLV-GDNAKWNETISA--------------------------------------
+>AVM87639.1_PB1__Wuhan_carp_Isavirus_1_ island=9 comp=0 scale=GlobalFine clade=N23 pos=181..219 cols=1283..1452 p_core=0.7490
+A------------ILKQV---VAKGQGK----NVLS-------------T----TGDNSKFNEGMN-PESALVLL------------------------------
+>AWU49720.1_polymerase_basic_protein_1__partial__Zambezi_tick_virus_1_ island=9 comp=0 scale=GlobalFine clade=N23 pos=196..223 cols=1283..1452 p_core=0.7490
+---------------------------------------------TT-LA----TEDITKYNECLA-PEC--------F-------------------LFHDIL-
+>ASM94088.1_putative_polymerase_PB1_subunit__Barns_Ness_dog_whelk_orthomyxolike_virus_1_ island=9 comp=0 scale=GlobalFine clade=N23 pos=188..215 cols=1283..1452 p_core=0.7490
+-SEFHSMPGSK-------------------------------------L--AI-TADNSKWNECISV--------------------------------------
+>Hainan_orthomyxo-like_virus_1 island=9 comp=0 scale=GlobalFine clade=N23 pos=276..301 cols=1283..1452 p_core=0.7490
+------------------------------------------------VG----TEDAKKWNECLN-PKL--------F-------------------MVHELF-
+>Hainan_orthomyxo-like_virus_2 island=9 comp=0 scale=GlobalFine clade=N23 pos=254..295 cols=1283..1452 p_core=0.7490
+QA-----------VLMSL---KSN----LYA----------------SCA----TQDATKWNECLS-PEL--------F-------------------LFAACL-
+>Xinjiang_orthomyxo-like_virus_5 island=9 comp=0 scale=GlobalFine clade=N23 pos=253..278 cols=1283..1452 p_core=0.7490
+------------------------------------------------IA----TQDATKWNECLS-PQL--------F-------------------MLSETF-
+>AJG39096.1_PB1__Wuhan_Mothfly_Virus_ island=9 comp=0 scale=GlobalFine clade=N23 pos=198..240 cols=1283..1452 p_core=0.7490
+TS-----------VMNSS---HLK----QHT--------------TT-AG----TEDATKWNECLS-PEL--------F-------------------LMHKYL-
+>Xinjiang_orthomyxo-like_virus_1 island=9 comp=0 scale=GlobalFine clade=N23 pos=203..232 cols=1283..1452 p_core=0.7490
+-S---------IT----------------------------VGHYNI-L--GI-TGDNSKWNECINS--------------------------------------
+>guangxi_orthomyxo-like_virus island=9 comp=0 scale=GlobalFine clade=N23 pos=181..221 cols=1283..1452 p_core=0.7490
+SGLLHALSG--------------R-------LT--------------SL--VL-SGDNTKWNECLS-PDA-----MGL--------------------------E
+>QMP82367.1_polymerase_PB1__Zygentoman_orthomyxo-related_virus_OKIAV204_ island=9 comp=0 scale=GlobalFine clade=N23 pos=178..212 cols=1283..1452 p_core=0.7490
+-----------------T---HS-------------ILSGDLGFHTT-VG----SLDDTKWNECMP-HEA-----MA----------------------------
+>APG77890.1_polymerase_PB1__Hubei_orthomyxo-like_virus_2_ island=9 comp=0 scale=GlobalFine clade=N23 pos=62..92 cols=1283..1452 p_core=0.7490
+------------------------------A--------------IQ-LG----TEDATKWNECMS-PLM--------F-------------------IIFNVF-
+>YP_009246481.1_hypothetical_protein__Tilapia_lake_virus_ island=9 comp=0 scale=GlobalFine clade=N23 pos=200..230 cols=1283..1452 p_core=0.7490
+---AQVVESRK---------------------------------------HVL--GD-TKYNE---T---LLKVW------------------------------
+>Xinjiang_orthomyxo-like_virus_2 island=9 comp=0 scale=GlobalFine clade=N23 pos=50..85 cols=1283..1452 p_core=0.7490
+-----------------AGFS-------QRT----------------SLA----TEDATKWNECLH-SQS--------F-------------------MMTETF-
+>QAY29268.1_putative_PB1__partial__Bombus-associated_virus_Orth1_ island=9 comp=0 scale=GlobalFine clade=N23 pos=44..79 cols=1283..1452 p_core=0.7490
+-A---------MS-----------VDSD----KK--------------L--LIA-GDVSKWNECIS-PHA-----MG--YLLKS---------------------
+>KAF6215709.1_hypothetical_protein__Apolygus_lucorum_ island=9 comp=0 scale=GlobalFine clade=N23 pos=189..226 cols=1283..1452 p_core=0.7490
+---------------------------------IYT-------------A----TEDATKFNECMC-ADG--------FFMHYRLLIAKFPEDKDI---------
+>QKU37010.1_RNA-dependent_RNA_polymerase_subunit_PB1__partial__Lauta_virus_ island=9 comp=0 scale=GlobalFine clade=N23 pos=1..21 cols=1283..1452 p_core=0.7490
+----------------------------------------------------I-SGD-TKFNG---T--------LST--IV-----------------------

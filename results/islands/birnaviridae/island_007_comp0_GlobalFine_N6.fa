@@ -1,16 +1,16 @@
->AAV48842.1 island=7 comp=0 scale=GlobalFine clade=N6 pos=274..309 cols=917..953 p_core=0.9565
+>AAV48842.1_polymerase__Infectious_pancreatic_necrosis_virus_ island=7 comp=0 scale=GlobalFine clade=N6 pos=274..309 cols=917..953 p_core=0.9565
 DSSCLLMNLQLKTYGQGSGNAFTFLNNHLMSTLVVA
->CAI74982.1 island=7 comp=0 scale=GlobalFine clade=N6 pos=279..312 cols=917..953 p_core=0.9565
+>CAI74982.1_RNA-dependant_RNA_polymerase__Tellina_virus_1_ island=7 comp=0 scale=GlobalFine clade=N6 pos=279..312 cols=917..953 p_core=0.9565
 NPLCVLGNSQFPFPGQGSGNAWTFLINHLLSALV--
->AAL13168.2 island=7 comp=0 scale=GlobalFine clade=N6 pos=284..319 cols=917..953 p_core=0.9565
+>AAL13168.2_putative_RNA-dependent_RNA_polymerase_VP1__Drosophila_X_virus_ island=7 comp=0 scale=GlobalFine clade=N6 pos=284..319 cols=917..953 p_core=0.9565
 DSISVLKNFQIKNPGQGSGNPWTFLNNHVLTTILMN
->South island=7 comp=0 scale=GlobalFine clade=N6 pos=324..358 cols=917..953 p_core=0.9565
+>South_China_Sea_birna-like_virus island=7 comp=0 scale=GlobalFine clade=N6 pos=324..358 cols=917..953 p_core=0.9565
 DAVGLLQNLQFKMPGQGSGNAWTFLINHLITSKLR-
->QBS55242.1 island=7 comp=0 scale=GlobalFine clade=N6 pos=245..280 cols=917..953 p_core=0.9565
+>QBS55242.1_RNAdependent_RNA_polymerase__partial__Tetranychus_urticaeassociated_entomobirnavirus_ island=7 comp=0 scale=GlobalFine clade=N6 pos=245..280 cols=917..953 p_core=0.9565
 DPSCLLYNMQFQFPGQGSGNSWTFIINHVVSSKLWY
->CAX33878.1 island=7 comp=0 scale=GlobalFine clade=N6 pos=309..344 cols=917..953 p_core=0.9565
+>CAX33878.1_RNAdependant_RNA_polymerase__Rotifer_birnavirus_strain_Palavas_ island=7 comp=0 scale=GlobalFine clade=N6 pos=309..344 cols=917..953 p_core=0.9565
 DAACLISNQQIQFPGQGSGNTWTFLLNHQKSAMLDY
->ACU32792.1 island=7 comp=0 scale=GlobalFine clade=N6 pos=299..334 cols=917..953 p_core=0.9565
+>ACU32792.1_RNAdependent_RNA_polymerase__Drosophila_melanogaster_birnavirus_SW2009a_ island=7 comp=0 scale=GlobalFine clade=N6 pos=299..334 cols=917..953 p_core=0.9565
 DNISVYYNMQLRFPGQASGNTYTFLINHAVTTKLRQ
->ADO40172.1 island=7 comp=0 scale=GlobalFine clade=N6 pos=313..348 cols=917..953 p_core=0.9565
+>ADO40172.1_putative_RNAdependent_RNA_polymerase__Chicken_proventricular_necrosis_virus_ island=7 comp=0 scale=GlobalFine clade=N6 pos=313..348 cols=917..953 p_core=0.9565
 DSVSLRNTTQWKTPGMPSGTSLTFLINDLVMGCAVQ

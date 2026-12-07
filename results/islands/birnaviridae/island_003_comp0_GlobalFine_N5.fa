@@ -1,14 +1,14 @@
->AAV48842.1 island=3 comp=0 scale=GlobalFine clade=N5 pos=108..157 cols=596..646 p_core=0.9581
+>AAV48842.1_polymerase__Infectious_pancreatic_necrosis_virus_ island=3 comp=0 scale=GlobalFine clade=N5 pos=108..157 cols=596..646 p_core=0.9581
 KKVLSDFWYLSCGLLFPKGERYTQKDWDKKTRNIWSAPYPTHLLLSMVSS
->CAI74982.1 island=3 comp=0 scale=GlobalFine clade=N5 pos=113..162 cols=596..646 p_core=0.9581
+>CAI74982.1_RNA-dependant_RNA_polymerase__Tellina_virus_1_ island=3 comp=0 scale=GlobalFine clade=N5 pos=113..162 cols=596..646 p_core=0.9581
 KEVLADFGWLRIGYLFPKSERYDIDKWETKTRCIWAAPFTTHLLLGAAST
->AAL13168.2 island=3 comp=0 scale=GlobalFine clade=N5 pos=118..167 cols=596..646 p_core=0.9581
+>AAL13168.2_putative_RNA-dependent_RNA_polymerase_VP1__Drosophila_X_virus_ island=3 comp=0 scale=GlobalFine clade=N5 pos=118..167 cols=596..646 p_core=0.9581
 DRIIKEYSYTMMGLLFPKGERYAIADHLTKTRNIWSASYVTHLIGSTISD
->South island=3 comp=0 scale=GlobalFine clade=N5 pos=158..207 cols=596..646 p_core=0.9581
+>South_China_Sea_birna-like_virus island=3 comp=0 scale=GlobalFine clade=N5 pos=158..207 cols=596..646 p_core=0.9581
 TKVMNDFWYTNTGVVFPKNERYSRDKWYTKTRNIWSAPYPTHLLLSMASH
->QBS55242.1 island=3 comp=0 scale=GlobalFine clade=N5 pos=79..128 cols=596..646 p_core=0.9581
+>QBS55242.1_RNAdependent_RNA_polymerase__partial__Tetranychus_urticaeassociated_entomobirnavirus_ island=3 comp=0 scale=GlobalFine clade=N5 pos=79..128 cols=596..646 p_core=0.9581
 KKLLNDFWYLGCGLLFPKAERYDRSEWLTKTRNIWSAPTPTHILMSMISD
->CAX33878.1 island=3 comp=0 scale=GlobalFine clade=N5 pos=135..184 cols=596..646 p_core=0.9581
+>CAX33878.1_RNAdependant_RNA_polymerase__Rotifer_birnavirus_strain_Palavas_ island=3 comp=0 scale=GlobalFine clade=N5 pos=135..184 cols=596..646 p_core=0.9581
 KELMDEYWYLGCGILFPKAERYDRSKWSTKTRNIFAMPFASHIIGSLISS
->ACU32792.1 island=3 comp=0 scale=GlobalFine clade=N5 pos=121..165 cols=596..646 p_core=0.9581
+>ACU32792.1_RNAdependent_RNA_polymerase__Drosophila_melanogaster_birnavirus_SW2009a_ island=3 comp=0 scale=GlobalFine clade=N5 pos=121..165 cols=596..646 p_core=0.9581
 -----DRIYLAMCFLFPKEERYEASKLTTKTRNIASVCGVTHYLMLHAME

@@ -1,20 +1,20 @@
->BAM99939.1 island=0 comp=0 scale=GlobalFine clade=N42 pos=3..22 cols=72..187 p_core=0.8489
+>BAM99939.1_hypothetical_polyprotein__partial__Gentian_Kobushoassociated_virus_ island=0 comp=0 scale=GlobalFine clade=N42 pos=3..22 cols=72..187 p_core=0.8489
 --------------------------------------------R-DKVETKAKKNI-DNGRLLIP---------------
->YP_009179224.1 island=0 comp=0 scale=GlobalFine clade=N42 pos=1..68 cols=72..187 p_core=0.8489
+>YP_009179224.1_polyprotein__Gamboa_mosquito_virus_ island=0 comp=0 scale=GlobalFine clade=N42 pos=1..68 cols=72..187 p_core=0.8489
 GILDHHANMKDFIESNPDWYEQCIADYVIPWSEGK-DTPMYHTWRF-KKEAKEKSCIN-NGRINLPRGCSK----------
->QBP37018.1 island=0 comp=0 scale=GlobalFine clade=N42 pos=31..67 cols=72..187 p_core=0.8489
+>QBP37018.1_putative_polyprotein__Lampyris_noctiluca_flavivirus_1_ island=0 comp=0 scale=GlobalFine clade=N42 pos=31..67 cols=72..187 p_core=0.8489
 --------------------------------DG-ICPPTYQTCR-DKRETKAKKNIDSDGNLILPKHLME----------
->BBV14762.1 island=0 comp=0 scale=GlobalFine clade=N42 pos=1..68 cols=72..187 p_core=0.8489
+>BBV14762.1_polyprotein__partial__Barley_aphid_RNA_virus_9_ island=0 comp=0 scale=GlobalFine clade=N42 pos=1..68 cols=72..187 p_core=0.8489
 GILDPGSTLKEFMEIYPEWYELV-WEHLTPSAQGK-ATPSYQSVRI-KPEPKGRKDVE-DGRLQIPKGATL----------
->QHA33723.1 island=0 comp=0 scale=GlobalFine clade=N42 pos=49..71 cols=72..187 p_core=0.8489
+>QHA33723.1_polyprotein__partial__Atrato_Flavi-like_virus_1_ island=0 comp=0 scale=GlobalFine clade=N42 pos=49..71 cols=72..187 p_core=0.8489
 ------------------------------------------------------KDIDPNGKITIPT----DIRADSKAFE
->YP_009388303.1 island=0 comp=0 scale=GlobalFine clade=N42 pos=7..28 cols=72..187 p_core=0.8489
+>YP_009388303.1_polyprotein__Apis_flavivirus_ island=0 comp=0 scale=GlobalFine clade=N42 pos=7..28 cols=72..187 p_core=0.8489
 ----------------------------------------YQTVR-DKRETKAKKNITDDGRI------------------
->YP_009179220.1 island=0 comp=0 scale=GlobalFine clade=N42 pos=1..67 cols=72..187 p_core=0.8489
+>YP_009179220.1_polyprotein__Xingshan_cricket_virus_ island=0 comp=0 scale=GlobalFine clade=N42 pos=1..67 cols=72..187 p_core=0.8489
 GFFSDSHNIREYQEKHPDWYERAM---IECWSEGK-PTASYMTAMH-KSEPSMKKNAS-DGRIEMPVGCSS----------
->YP_009179223.1 island=0 comp=0 scale=GlobalFine clade=N42 pos=3..66 cols=72..187 p_core=0.8489
+>YP_009179223.1_polyprotein__Shuangao_lacewing_virus_2_ island=0 comp=0 scale=GlobalFine clade=N42 pos=3..66 cols=72..187 p_core=0.8489
 ---DEQGSLREFIDANPNWYEMVL---VDLWAQGK-STPSYIMTMH-KLEAKLKKNIV-DSRITSPRNTTL----------
->YP_009179225.1 island=0 comp=0 scale=GlobalFine clade=N42 pos=3..75 cols=72..187 p_core=0.8489
+>YP_009179225.1_polyprotein__Shayang_fly_virus_4_ island=0 comp=0 scale=GlobalFine clade=N42 pos=3..75 cols=72..187 p_core=0.8489
 ---SKDANLRNYMETHPNWYELSM---VNRWRKNQ-PTHGFFNIMH-KNEAKAKKNVE-QGNICLERGS--DMKYEPDELR
->YP_009028573.1 island=0 comp=0 scale=GlobalFine clade=N42 pos=2..30 cols=72..187 p_core=0.8489
+>YP_009028573.1_polyprotein__Soybean_cyst_nematode_virus_5_ island=0 comp=0 scale=GlobalFine clade=N42 pos=2..30 cols=72..187 p_core=0.8489
 --------------------------------RG-ECGPTYFTSR-EKKETKG-KDVDAEGRL------------------

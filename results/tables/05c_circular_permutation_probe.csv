@@ -1,7 +1,15 @@
-case_id,description,native_gain_nats,native_gf_cols,best_cut_frac,best_rot_gain_nats,best_rot_gf_cols,delta_perm_nats
-synth_perm_birna_pair,Synthetic C-A-B permutation (Birnaviridae homologs),102.36,223,0.5,203.24,439,100.88
-synth_perm_instho_pair,Synthetic C-A-B permutation (Insthoviricetes homologs),2.46,12,0.5,7.28,75,4.82
-synth_perm_amari_pair,Synthetic C-A-B permutation (Amarillovirales homologs),0.0,0,0.0,0.0,0,0.0
-real_birna_vs_permu,Real cross-family C-A-B (Birnaviridae vs Permutotetraviridae),0.0,0,0.1,0.74,99,0.74
-real_birna_vs_amari,Real cross-phylum C-A-B vs A-B-C (Birnaviridae vs Amarillovirales),0.0,0,0.0,0.0,0,0.0
-real_birna_vs_reov,Real cross-family dsRNA C-A-B vs A-B-C (Birnaviridae vs Reovirales),0.0,0,0.0,0.0,0,0.0
+case_id,category,description,native_gain_nats,native_gf_cols,best_cut_frac,best_rot_gain_nats,best_rot_gf_cols,delta_perm_nats
+synth_perm_birna_pair,positive_control,Synthetic 45% C-A-B permutation (Birnaviridae homologs),102.36,223,0.55,205.63,435,103.27
+synth_perm_instho_pair,positive_control,Synthetic 45% C-A-B permutation (Insthoviricetes homologs),2.46,12,0.55,12.56,85,10.1
+synth_perm_amari_pair,positive_control,Synthetic 45% C-A-B permutation (Amarillovirales divergent pair),0.0,0,0.0,0.0,0,0.0
+real_birna_vs_permu,real_cross_family,Real cross-family C-A-B (Birnaviridae vs Permutotetraviridae),0.0,0,0.1,0.74,99,0.74
+real_birna_vs_amari,real_cross_family,Real cross-phylum C-A-B vs A-B-C (Birnaviridae vs Amarillovirales),0.0,0,0.0,0.0,0,0.0
+real_birna_vs_reov,real_cross_family,Real cross-family dsRNA C-A-B vs A-B-C (Birnaviridae vs Reovirales),0.0,0,0.0,0.0,0,0.0
+null_shuf_pair_1,shuffled_null,11-cut rotation null (composition-matched shuffled pair #1),0.0,0,0.0,0.0,0,0.0
+null_shuf_pair_2,shuffled_null,11-cut rotation null (composition-matched shuffled pair #2),0.0,0,0.0,0.0,0,0.0
+null_shuf_pair_3,shuffled_null,11-cut rotation null (composition-matched shuffled pair #3),0.0,0,0.0,0.0,0,0.0
+null_shuf_pair_4,shuffled_null,11-cut rotation null (composition-matched shuffled pair #4),0.0,0,0.0,0.0,0,0.0
+null_shuf_pair_5,shuffled_null,11-cut rotation null (composition-matched shuffled pair #5),0.0,0,0.0,0.0,0,0.0
+null_shuf_pair_6,shuffled_null,11-cut rotation null (composition-matched shuffled pair #6),0.0,0,0.0,0.0,0,0.0
+null_shuf_pair_7,shuffled_null,11-cut rotation null (composition-matched shuffled pair #7),0.0,0,0.0,0.0,0,0.0
+null_shuf_pair_8,shuffled_null,11-cut rotation null (composition-matched shuffled pair #8),0.0,0,0.0,0.0,0,0.0

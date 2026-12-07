@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
-"""Run systematic `squint islands` ablation: default vs `--drop-private` across gap thresholds + Motif A/B/C recovery."""
+"""Run systematic `squint islands` ablation (v2):
+  - All 8 motif-annotated cohorts
+  - Extended gap grid g in {0, 2, 5, 10, 15, 25, 35} for both default and --drop-private
+  - Strict motif validation using BOTH:
+      (1) contiguous exact motif substring inside an exported island alignment, AND
+      (2) exact 1-based outer span coordinate containment (`spans_1based`) on the ungapped source sequence
+          so `--drop-private` splicing cannot artificially create false-positive motif hits!
+"""
 import csv
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 from collections import Counter, defaultdict
@@ -40,6 +48,25 @@ MOTIF_MAP = {
     ],
 }
 
+POS_RE = re.compile(r"\bpos=(\d+)\.\.(\d+)\b")
+SPAN_RE = re.compile(r"spans_1based=([^\s]+)")
+
+
+def parse_spans(header: str):
+    """Parse 1-based outer coordinate span `pos=start..end` (or `spans_1based=...`) from island FASTA header."""
+    m = POS_RE.search(header)
+    if m:
+        return [(int(m.group(1)), int(m.group(2)))]
+    m2 = SPAN_RE.search(header)
+    spans = []
+    if m2:
+        for tok in m2.group(1).split(","):
+            if "-" in tok:
+                a, b = tok.split("-", 1)
+                spans.append((int(a), int(b)))
+        return spans
+    return spans
+
 
 def eval_islands(name: str, hnex: str, scale: str, drop_priv: bool, max_gap: int, motifs: dict, in_by_sid: dict, seq_to_macc: dict):
     tag = f"{name}_{scale}_{'dp' if drop_priv else 'def'}_g{max_gap}"
@@ -67,26 +94,62 @@ def eval_islands(name: str, hnex: str, scale: str, drop_priv: bool, max_gap: int
     aln_lens = [int(r[7]) for r in body]
     pcores = [float(r[9]) for r in body]
 
-    isl_seqs = defaultdict(list)
+    isl_seqs = defaultdict(list)       # ungapped island substrings
+    isl_spans = defaultdict(list)      # list of list-of-(start, end) 1-based spans per island
     total_chars, total_gaps = 0, 0
     for fp in sorted(glob.glob(os.path.join(dir_p, "island_*.fa"))):
         for h, s in read_fa(fp):
-            sid = h.split()[0].split("/")[0]
+            sid = h.split()[0].rsplit("/", 1)[0]
             su = s.upper()
             total_chars += len(su)
             total_gaps += su.count("-")
             isl_seqs[sid].append(su.replace("-", ""))
+            isl_spans[sid].append(parse_spans(h))
 
-    in_hits, isl_hits = Counter(), Counter()
+    in_hits = Counter()
+    substr_hits = Counter()
+    contiguous_span_hits = Counter()
+    outer_span_hits = Counter()
+
     for sid, macc in seq_to_macc.items():
         raw_s = in_by_sid[sid]
         concat = "|".join(isl_seqs.get(sid, []))
+        sp_lists = isl_spans.get(sid, [])
         for mt in ("Amotif", "Bmotif", "Cmotif"):
             ms = motifs[macc].get(mt, "")
-            if len(ms) >= 3 and ms in raw_s:
-                in_hits[mt] += 1
-                if ms in concat:
-                    isl_hits[mt] += 1
+            if len(ms) < 3:
+                continue
+            pos0 = raw_s.find(ms)
+            if pos0 < 0:
+                continue
+            m_start = pos0 + 1
+            m_end = pos0 + len(ms)
+            in_hits[mt] += 1
+            if ms in concat:
+                substr_hits[mt] += 1
+            # Check strict coordinate containment in pos=start..end:
+            # 1) outer: the island's outer span [outer_a, outer_b] covers [m_start, m_end] AND ms is intact in the island
+            # 2) contiguous: outer holds AND the island has zero internal excised residues (len(ungapped) == outer_b - outer_a + 1)
+            #    or the motif + 1-residue flanks (where available) match contiguously
+            got_contig = False
+            got_outer = False
+            flank_l = raw_s[max(0, pos0 - 1) : min(len(raw_s), pos0 + len(ms) + 1)]
+            for idx_isl, sps in enumerate(sp_lists):
+                if not sps:
+                    continue
+                outer_a = min(a for a, _ in sps)
+                outer_b = max(b for _, b in sps)
+                u_isl = isl_seqs[sid][idx_isl]
+                if outer_a <= m_start and outer_b >= m_end and ms in u_isl:
+                    got_outer = True
+                    if len(u_isl) == (outer_b - outer_a + 1) or (flank_l in u_isl):
+                        got_contig = True
+                if got_contig and got_outer:
+                    break
+            if got_contig:
+                contiguous_span_hits[mt] += 1
+            if got_outer:
+                outer_span_hits[mt] += 1
 
     rec = {
         "cohort": name,
@@ -99,30 +162,40 @@ def eval_islands(name: str, hnex: str, scale: str, drop_priv: bool, max_gap: int
         "total_alignable_aa": sum(aln_lens),
         "mean_p_core": round(sum(pcores) / max(1, len(pcores)), 4) if pcores else 0.0,
         "gap_pct": round(100.0 * total_gaps / max(1, total_chars), 2),
-        "motif_A_hits": isl_hits["Amotif"],
+        # Primary motif recovery = strict coordinate-verified (outer span + intact motif sequence)
+        "motif_A_hits": outer_span_hits["Amotif"],
+        "motif_A_contig_hits": contiguous_span_hits["Amotif"],
+        "motif_A_substr_hits": substr_hits["Amotif"],
         "motif_A_total": in_hits["Amotif"],
-        "motif_A_pct": round(100.0 * isl_hits["Amotif"] / max(1, in_hits["Amotif"]), 1),
-        "motif_B_hits": isl_hits["Bmotif"],
+        "motif_A_pct": round(100.0 * outer_span_hits["Amotif"] / max(1, in_hits["Amotif"]), 1),
+        "motif_A_contig_pct": round(100.0 * contiguous_span_hits["Amotif"] / max(1, in_hits["Amotif"]), 1),
+        "motif_B_hits": outer_span_hits["Bmotif"],
+        "motif_B_contig_hits": contiguous_span_hits["Bmotif"],
+        "motif_B_substr_hits": substr_hits["Bmotif"],
         "motif_B_total": in_hits["Bmotif"],
-        "motif_B_pct": round(100.0 * isl_hits["Bmotif"] / max(1, in_hits["Bmotif"]), 1),
-        "motif_C_hits": isl_hits["Cmotif"],
+        "motif_B_pct": round(100.0 * outer_span_hits["Bmotif"] / max(1, in_hits["Bmotif"]), 1),
+        "motif_B_contig_pct": round(100.0 * contiguous_span_hits["Bmotif"] / max(1, in_hits["Bmotif"]), 1),
+        "motif_C_hits": outer_span_hits["Cmotif"],
+        "motif_C_contig_hits": contiguous_span_hits["Cmotif"],
+        "motif_C_substr_hits": substr_hits["Cmotif"],
         "motif_C_total": in_hits["Cmotif"],
-        "motif_C_pct": round(100.0 * isl_hits["Cmotif"] / max(1, in_hits["Cmotif"]), 1),
+        "motif_C_pct": round(100.0 * outer_span_hits["Cmotif"] / max(1, in_hits["Cmotif"]), 1),
+        "motif_C_contig_pct": round(100.0 * contiguous_span_hits["Cmotif"] / max(1, in_hits["Cmotif"]), 1),
     }
     return rec, tsv_p, dir_p
 
 
 def main():
     ablation_rows = []
-    gap_grid = [0, 2, 5, 10, 15, 25]
-    print("=== SQUINT ISLANDS ABLATION: DEFAULT vs --drop-private ===", flush=True)
+    gap_grid = [0, 2, 5, 10, 15, 25, 35]
+    print("=== SQUINT ISLANDS ABLATION (v2: ALL 8 COHORTS, g=0..35, STRICT COORDINATE VALIDATION) ===", flush=True)
     for name, mfiles in MOTIF_MAP.items():
         hnex = os.path.join(WORK_DIR, f"{name}.hnex")
         if not os.path.exists(hnex):
             continue
-        motifs = load_motif_db(mfiles)
-        in_fa = os.path.join(COHORT_DIR, f"{name}.dedup_msa.fasta")
-        in_by_sid = {h.split()[0]: s.replace("-", "").replace(".", "").upper().strip("X") for h, s in read_fa(in_fa)}
+        motifs, motif_stats = load_motif_db(mfiles)
+        in_fa = os.path.join(COHORT_DIR, f"{name}.masked_ref_msa.fasta")
+        in_by_sid = {h.split()[0]: s.replace("-", "").replace(".", "").upper() for h, s in read_fa(in_fa)}
         seq_to_macc = {}
         for sid in in_by_sid:
             macc = match_seq_to_motif_acc(sid, motifs)
@@ -133,32 +206,32 @@ def main():
             for g in gap_grid:
                 rec, tsv_p, dir_p = eval_islands(name, hnex, "global-core", drop_priv, g, motifs, in_by_sid, seq_to_macc)
                 ablation_rows.append(rec)
-                if g in (2, 15):
+                if g in (2, 15, 35):
                     lbl = "drop-priv" if drop_priv else "default  "
                     print(
                         f"    {lbl} g={g:2d}: {rec['num_islands']:3d} isl max={rec['max_island_aa']:3d}aa tot={rec['total_island_aa']:4d}aa "
-                        f"gap={rec['gap_pct']:4.1f}% | A={rec['motif_A_pct']:4.0f}% B={rec['motif_B_pct']:4.0f}% C={rec['motif_C_pct']:4.0f}%",
+                        f"gap={rec['gap_pct']:4.1f}% | A={rec['motif_A_pct']:4.1f}%(c:{rec['motif_A_contig_pct']:4.1f}%) "
+                        f"B={rec['motif_B_pct']:4.1f}%(c:{rec['motif_B_contig_pct']:4.1f}%) "
+                        f"C={rec['motif_C_pct']:4.1f}%(c:{rec['motif_C_contig_pct']:4.1f}%)",
                         flush=True,
                     )
-                # Export showcase islands for selected cohorts into results/islands/
                 if drop_priv and g == 15 and name in ("birnaviridae", "insthoviricetes", "amarillovirales"):
                     dst_tsv = os.path.join(ISLANDS_DIR, f"{name}.global_core.drop_private.g15.tsv")
                     shutil.copy2(tsv_p, dst_tsv)
-                    # Also export BED manifest
                     dst_bed = os.path.join(ISLANDS_DIR, f"{name}.global_core.drop_private.g15.bed")
                     subprocess.run(
                         [SQUINT, "islands", hnex, "--scale", "global-core", "--drop-private", "--max-gap-cols", "15", "--min-cols", "10", "--min-taxa", "3", "--format", "bed", "-o", dst_bed],
                         capture_output=True, text=True, check=True,
                     )
-                    # Copy top 3 longest island FASTAs
                     rows = [l.split("\t") for l in open(tsv_p).read().splitlines() if l.strip()][1:]
                     top3 = sorted(rows, key=lambda r: int(r[6]), reverse=True)[:3]
                     sub_dir = os.path.join(ISLANDS_DIR, name)
+                    if os.path.exists(sub_dir):
+                        shutil.rmtree(sub_dir)
                     os.makedirs(sub_dir, exist_ok=True)
                     for r in top3:
                         iid = int(r[0])
-                        matches = glob.glob(os.path.join(dir_p, f"island_{iid:03d}_*.fa"))
-                        for mp in matches:
+                        for mp in glob.glob(os.path.join(dir_p, f"island_{iid:03d}_*.fa")):
                             shutil.copy2(mp, os.path.join(sub_dir, os.path.basename(mp)))
 
     with open(os.path.join(TABLES_DIR, "04_islands_ablation.csv"), "w", newline="") as f:
@@ -167,7 +240,7 @@ def main():
         w.writerows(ablation_rows)
     with open(os.path.join(TABLES_DIR, "04_islands_ablation.json"), "w") as f:
         json.dump(ablation_rows, f, indent=2)
-    print("\nSaved islands ablation tables and showcase island FASTA/TSV/BED files.", flush=True)
+    print("\nSaved v2 islands ablation tables and showcase island FASTA/TSV/BED files.", flush=True)
 
 
 if __name__ == "__main__":
