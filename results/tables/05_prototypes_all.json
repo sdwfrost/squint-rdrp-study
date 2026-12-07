@@ -1,0 +1,1729 @@
+{
+  "prototype_a_recursive_split": [
+    {
+      "cohort": "mixed_5groups_blind",
+      "cl_gf_threshold": "none",
+      "threshold_val": 999.0,
+      "num_sets": 5,
+      "singletons": 0,
+      "purity_pct": 82.71,
+      "pure_seqs": 110,
+      "total_seqs": 133,
+      "total_global_fine_cols": 2376
+    },
+    {
+      "cohort": "mixed_5groups_blind",
+      "cl_gf_threshold": "20x",
+      "threshold_val": 20.0,
+      "num_sets": 6,
+      "singletons": 0,
+      "purity_pct": 97.74,
+      "pure_seqs": 130,
+      "total_seqs": 133,
+      "total_global_fine_cols": 3754
+    },
+    {
+      "cohort": "mixed_5groups_blind",
+      "cl_gf_threshold": "15x",
+      "threshold_val": 15.0,
+      "num_sets": 6,
+      "singletons": 0,
+      "purity_pct": 97.74,
+      "pure_seqs": 130,
+      "total_seqs": 133,
+      "total_global_fine_cols": 3754
+    },
+    {
+      "cohort": "mixed_5groups_blind",
+      "cl_gf_threshold": "10x",
+      "threshold_val": 10.0,
+      "num_sets": 6,
+      "singletons": 0,
+      "purity_pct": 97.74,
+      "pure_seqs": 130,
+      "total_seqs": 133,
+      "total_global_fine_cols": 3754
+    },
+    {
+      "cohort": "mixed_5groups_blind",
+      "cl_gf_threshold": "8x",
+      "threshold_val": 8.0,
+      "num_sets": 6,
+      "singletons": 0,
+      "purity_pct": 97.74,
+      "pure_seqs": 130,
+      "total_seqs": 133,
+      "total_global_fine_cols": 3754
+    },
+    {
+      "cohort": "mixed_5groups_blind",
+      "cl_gf_threshold": "5x",
+      "threshold_val": 5.0,
+      "num_sets": 7,
+      "singletons": 0,
+      "purity_pct": 99.25,
+      "pure_seqs": 132,
+      "total_seqs": 133,
+      "total_global_fine_cols": 4353
+    },
+    {
+      "cohort": "mixed_5groups_blind",
+      "cl_gf_threshold": "3x",
+      "threshold_val": 3.0,
+      "num_sets": 8,
+      "singletons": 0,
+      "purity_pct": 99.25,
+      "pure_seqs": 132,
+      "total_seqs": 133,
+      "total_global_fine_cols": 4836
+    },
+    {
+      "cohort": "dark_5clusters_blind",
+      "cl_gf_threshold": "none",
+      "threshold_val": 999.0,
+      "num_sets": 2,
+      "singletons": 0,
+      "purity_pct": 63.54,
+      "pure_seqs": 176,
+      "total_seqs": 277,
+      "total_global_fine_cols": 614
+    },
+    {
+      "cohort": "dark_5clusters_blind",
+      "cl_gf_threshold": "20x",
+      "threshold_val": 20.0,
+      "num_sets": 3,
+      "singletons": 0,
+      "purity_pct": 83.39,
+      "pure_seqs": 231,
+      "total_seqs": 277,
+      "total_global_fine_cols": 2054
+    },
+    {
+      "cohort": "dark_5clusters_blind",
+      "cl_gf_threshold": "15x",
+      "threshold_val": 15.0,
+      "num_sets": 3,
+      "singletons": 0,
+      "purity_pct": 83.39,
+      "pure_seqs": 231,
+      "total_seqs": 277,
+      "total_global_fine_cols": 2054
+    },
+    {
+      "cohort": "dark_5clusters_blind",
+      "cl_gf_threshold": "10x",
+      "threshold_val": 10.0,
+      "num_sets": 3,
+      "singletons": 0,
+      "purity_pct": 83.39,
+      "pure_seqs": 231,
+      "total_seqs": 277,
+      "total_global_fine_cols": 2054
+    },
+    {
+      "cohort": "dark_5clusters_blind",
+      "cl_gf_threshold": "8x",
+      "threshold_val": 8.0,
+      "num_sets": 3,
+      "singletons": 0,
+      "purity_pct": 83.39,
+      "pure_seqs": 231,
+      "total_seqs": 277,
+      "total_global_fine_cols": 2054
+    },
+    {
+      "cohort": "dark_5clusters_blind",
+      "cl_gf_threshold": "5x",
+      "threshold_val": 5.0,
+      "num_sets": 3,
+      "singletons": 0,
+      "purity_pct": 83.39,
+      "pure_seqs": 231,
+      "total_seqs": 277,
+      "total_global_fine_cols": 2054
+    },
+    {
+      "cohort": "dark_5clusters_blind",
+      "cl_gf_threshold": "3x",
+      "threshold_val": 3.0,
+      "num_sets": 3,
+      "singletons": 0,
+      "purity_pct": 83.39,
+      "pure_seqs": 231,
+      "total_seqs": 277,
+      "total_global_fine_cols": 2054
+    },
+    {
+      "cohort": "duplornaviricota",
+      "cl_gf_threshold": "none",
+      "threshold_val": 999.0,
+      "num_sets": 6,
+      "singletons": 1,
+      "purity_pct": 100.0,
+      "pure_seqs": 149,
+      "total_seqs": 149,
+      "total_global_fine_cols": 2980
+    },
+    {
+      "cohort": "duplornaviricota",
+      "cl_gf_threshold": "20x",
+      "threshold_val": 20.0,
+      "num_sets": 6,
+      "singletons": 1,
+      "purity_pct": 100.0,
+      "pure_seqs": 149,
+      "total_seqs": 149,
+      "total_global_fine_cols": 2980
+    },
+    {
+      "cohort": "duplornaviricota",
+      "cl_gf_threshold": "15x",
+      "threshold_val": 15.0,
+      "num_sets": 6,
+      "singletons": 1,
+      "purity_pct": 100.0,
+      "pure_seqs": 149,
+      "total_seqs": 149,
+      "total_global_fine_cols": 2980
+    },
+    {
+      "cohort": "duplornaviricota",
+      "cl_gf_threshold": "10x",
+      "threshold_val": 10.0,
+      "num_sets": 7,
+      "singletons": 1,
+      "purity_pct": 100.0,
+      "pure_seqs": 149,
+      "total_seqs": 149,
+      "total_global_fine_cols": 3469
+    },
+    {
+      "cohort": "duplornaviricota",
+      "cl_gf_threshold": "8x",
+      "threshold_val": 8.0,
+      "num_sets": 7,
+      "singletons": 1,
+      "purity_pct": 100.0,
+      "pure_seqs": 149,
+      "total_seqs": 149,
+      "total_global_fine_cols": 3469
+    },
+    {
+      "cohort": "duplornaviricota",
+      "cl_gf_threshold": "5x",
+      "threshold_val": 5.0,
+      "num_sets": 7,
+      "singletons": 1,
+      "purity_pct": 100.0,
+      "pure_seqs": 149,
+      "total_seqs": 149,
+      "total_global_fine_cols": 3469
+    },
+    {
+      "cohort": "duplornaviricota",
+      "cl_gf_threshold": "3x",
+      "threshold_val": 3.0,
+      "num_sets": 15,
+      "singletons": 1,
+      "purity_pct": 100.0,
+      "pure_seqs": 149,
+      "total_seqs": 149,
+      "total_global_fine_cols": 6395
+    },
+    {
+      "cohort": "negarnaviricota",
+      "cl_gf_threshold": "none",
+      "threshold_val": 999.0,
+      "num_sets": 3,
+      "singletons": 0,
+      "purity_pct": 86.72,
+      "pure_seqs": 209,
+      "total_seqs": 241,
+      "total_global_fine_cols": 2950
+    },
+    {
+      "cohort": "negarnaviricota",
+      "cl_gf_threshold": "20x",
+      "threshold_val": 20.0,
+      "num_sets": 3,
+      "singletons": 0,
+      "purity_pct": 86.72,
+      "pure_seqs": 209,
+      "total_seqs": 241,
+      "total_global_fine_cols": 2950
+    },
+    {
+      "cohort": "negarnaviricota",
+      "cl_gf_threshold": "15x",
+      "threshold_val": 15.0,
+      "num_sets": 3,
+      "singletons": 0,
+      "purity_pct": 86.72,
+      "pure_seqs": 209,
+      "total_seqs": 241,
+      "total_global_fine_cols": 2950
+    },
+    {
+      "cohort": "negarnaviricota",
+      "cl_gf_threshold": "10x",
+      "threshold_val": 10.0,
+      "num_sets": 3,
+      "singletons": 0,
+      "purity_pct": 86.72,
+      "pure_seqs": 209,
+      "total_seqs": 241,
+      "total_global_fine_cols": 2950
+    },
+    {
+      "cohort": "negarnaviricota",
+      "cl_gf_threshold": "8x",
+      "threshold_val": 8.0,
+      "num_sets": 3,
+      "singletons": 0,
+      "purity_pct": 86.72,
+      "pure_seqs": 209,
+      "total_seqs": 241,
+      "total_global_fine_cols": 2950
+    },
+    {
+      "cohort": "negarnaviricota",
+      "cl_gf_threshold": "5x",
+      "threshold_val": 5.0,
+      "num_sets": 7,
+      "singletons": 1,
+      "purity_pct": 94.61,
+      "pure_seqs": 228,
+      "total_seqs": 241,
+      "total_global_fine_cols": 5298
+    },
+    {
+      "cohort": "negarnaviricota",
+      "cl_gf_threshold": "3x",
+      "threshold_val": 3.0,
+      "num_sets": 15,
+      "singletons": 1,
+      "purity_pct": 94.61,
+      "pure_seqs": 228,
+      "total_seqs": 241,
+      "total_global_fine_cols": 8514
+    },
+    {
+      "cohort": "kitrinoviricota",
+      "cl_gf_threshold": "none",
+      "threshold_val": 999.0,
+      "num_sets": 3,
+      "singletons": 0,
+      "purity_pct": 40.23,
+      "pure_seqs": 175,
+      "total_seqs": 435,
+      "total_global_fine_cols": 1968
+    },
+    {
+      "cohort": "kitrinoviricota",
+      "cl_gf_threshold": "20x",
+      "threshold_val": 20.0,
+      "num_sets": 3,
+      "singletons": 0,
+      "purity_pct": 40.23,
+      "pure_seqs": 175,
+      "total_seqs": 435,
+      "total_global_fine_cols": 1968
+    },
+    {
+      "cohort": "kitrinoviricota",
+      "cl_gf_threshold": "15x",
+      "threshold_val": 15.0,
+      "num_sets": 8,
+      "singletons": 2,
+      "purity_pct": 74.71,
+      "pure_seqs": 325,
+      "total_seqs": 435,
+      "total_global_fine_cols": 5376
+    },
+    {
+      "cohort": "kitrinoviricota",
+      "cl_gf_threshold": "10x",
+      "threshold_val": 10.0,
+      "num_sets": 8,
+      "singletons": 2,
+      "purity_pct": 74.71,
+      "pure_seqs": 325,
+      "total_seqs": 435,
+      "total_global_fine_cols": 5376
+    },
+    {
+      "cohort": "kitrinoviricota",
+      "cl_gf_threshold": "8x",
+      "threshold_val": 8.0,
+      "num_sets": 8,
+      "singletons": 2,
+      "purity_pct": 74.71,
+      "pure_seqs": 325,
+      "total_seqs": 435,
+      "total_global_fine_cols": 5376
+    },
+    {
+      "cohort": "kitrinoviricota",
+      "cl_gf_threshold": "5x",
+      "threshold_val": 5.0,
+      "num_sets": 9,
+      "singletons": 2,
+      "purity_pct": 74.71,
+      "pure_seqs": 325,
+      "total_seqs": 435,
+      "total_global_fine_cols": 5967
+    },
+    {
+      "cohort": "kitrinoviricota",
+      "cl_gf_threshold": "3x",
+      "threshold_val": 3.0,
+      "num_sets": 16,
+      "singletons": 4,
+      "purity_pct": 91.03,
+      "pure_seqs": 396,
+      "total_seqs": 435,
+      "total_global_fine_cols": 6677
+    }
+  ],
+  "prototype_b_supermatrix": [
+    {
+      "cohort": "birnaviridae",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.0,
+      "cols": 818,
+      "gap_pct": 28.3,
+      "mean_entropy_bits": 1.375,
+      "mean_occ_pct": 71.7
+    },
+    {
+      "cohort": "birnaviridae",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.5,
+      "cols": 591,
+      "gap_pct": 9.01,
+      "mean_entropy_bits": 1.704,
+      "mean_occ_pct": 91.0
+    },
+    {
+      "cohort": "birnaviridae",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.75,
+      "cols": 519,
+      "gap_pct": 4.07,
+      "mean_entropy_bits": 1.704,
+      "mean_occ_pct": 95.9
+    },
+    {
+      "cohort": "birnaviridae",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.0,
+      "cols": 267,
+      "gap_pct": 20.32,
+      "mean_entropy_bits": 1.133,
+      "mean_occ_pct": 79.7
+    },
+    {
+      "cohort": "birnaviridae",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.5,
+      "cols": 237,
+      "gap_pct": 13.4,
+      "mean_entropy_bits": 1.192,
+      "mean_occ_pct": 86.6
+    },
+    {
+      "cohort": "birnaviridae",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.75,
+      "cols": 234,
+      "gap_pct": 13.03,
+      "mean_entropy_bits": 1.19,
+      "mean_occ_pct": 87.0
+    },
+    {
+      "cohort": "permutotetraviridae",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.0,
+      "cols": 863,
+      "gap_pct": 32.26,
+      "mean_entropy_bits": 1.432,
+      "mean_occ_pct": 67.7
+    },
+    {
+      "cohort": "permutotetraviridae",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.5,
+      "cols": 562,
+      "gap_pct": 7.85,
+      "mean_entropy_bits": 1.791,
+      "mean_occ_pct": 92.2
+    },
+    {
+      "cohort": "permutotetraviridae",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.75,
+      "cols": 494,
+      "gap_pct": 4.03,
+      "mean_entropy_bits": 1.749,
+      "mean_occ_pct": 96.0
+    },
+    {
+      "cohort": "permutotetraviridae",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.0,
+      "cols": 383,
+      "gap_pct": 17.71,
+      "mean_entropy_bits": 1.385,
+      "mean_occ_pct": 82.3
+    },
+    {
+      "cohort": "permutotetraviridae",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.5,
+      "cols": 339,
+      "gap_pct": 9.81,
+      "mean_entropy_bits": 1.446,
+      "mean_occ_pct": 90.2
+    },
+    {
+      "cohort": "permutotetraviridae",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.75,
+      "cols": 319,
+      "gap_pct": 8.52,
+      "mean_entropy_bits": 1.428,
+      "mean_occ_pct": 91.5
+    },
+    {
+      "cohort": "insthoviricetes",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.0,
+      "cols": 916,
+      "gap_pct": 45.61,
+      "mean_entropy_bits": 1.931,
+      "mean_occ_pct": 54.4
+    },
+    {
+      "cohort": "insthoviricetes",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.5,
+      "cols": 544,
+      "gap_pct": 20.68,
+      "mean_entropy_bits": 2.444,
+      "mean_occ_pct": 79.3
+    },
+    {
+      "cohort": "insthoviricetes",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.75,
+      "cols": 329,
+      "gap_pct": 12.46,
+      "mean_entropy_bits": 2.348,
+      "mean_occ_pct": 87.5
+    },
+    {
+      "cohort": "insthoviricetes",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.0,
+      "cols": 1211,
+      "gap_pct": 74.71,
+      "mean_entropy_bits": 1.223,
+      "mean_occ_pct": 25.3
+    },
+    {
+      "cohort": "insthoviricetes",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.5,
+      "cols": 187,
+      "gap_pct": 28.11,
+      "mean_entropy_bits": 1.574,
+      "mean_occ_pct": 71.9
+    },
+    {
+      "cohort": "insthoviricetes",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.75,
+      "cols": 63,
+      "gap_pct": 11.8,
+      "mean_entropy_bits": 1.363,
+      "mean_occ_pct": 88.2
+    },
+    {
+      "cohort": "dark_clstr295",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.0,
+      "cols": 789,
+      "gap_pct": 42.85,
+      "mean_entropy_bits": 1.567,
+      "mean_occ_pct": 57.1
+    },
+    {
+      "cohort": "dark_clstr295",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.5,
+      "cols": 447,
+      "gap_pct": 7.61,
+      "mean_entropy_bits": 1.933,
+      "mean_occ_pct": 92.4
+    },
+    {
+      "cohort": "dark_clstr295",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.75,
+      "cols": 391,
+      "gap_pct": 3.5,
+      "mean_entropy_bits": 1.832,
+      "mean_occ_pct": 96.5
+    },
+    {
+      "cohort": "dark_clstr295",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.0,
+      "cols": 555,
+      "gap_pct": 43.64,
+      "mean_entropy_bits": 1.203,
+      "mean_occ_pct": 56.4
+    },
+    {
+      "cohort": "dark_clstr295",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.5,
+      "cols": 316,
+      "gap_pct": 10.66,
+      "mean_entropy_bits": 1.372,
+      "mean_occ_pct": 89.3
+    },
+    {
+      "cohort": "dark_clstr295",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.75,
+      "cols": 268,
+      "gap_pct": 5.65,
+      "mean_entropy_bits": 1.275,
+      "mean_occ_pct": 94.3
+    },
+    {
+      "cohort": "amarillovirales",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.0,
+      "cols": 1148,
+      "gap_pct": 56.94,
+      "mean_entropy_bits": 2.119,
+      "mean_occ_pct": 43.1
+    },
+    {
+      "cohort": "amarillovirales",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.5,
+      "cols": 489,
+      "gap_pct": 21.25,
+      "mean_entropy_bits": 2.768,
+      "mean_occ_pct": 78.8
+    },
+    {
+      "cohort": "amarillovirales",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.75,
+      "cols": 313,
+      "gap_pct": 10.17,
+      "mean_entropy_bits": 2.696,
+      "mean_occ_pct": 89.8
+    },
+    {
+      "cohort": "amarillovirales",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.0,
+      "cols": 1022,
+      "gap_pct": 82.31,
+      "mean_entropy_bits": 1.365,
+      "mean_occ_pct": 17.7
+    },
+    {
+      "cohort": "amarillovirales",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.5,
+      "cols": 44,
+      "gap_pct": 36.78,
+      "mean_entropy_bits": 1.325,
+      "mean_occ_pct": 63.2
+    },
+    {
+      "cohort": "amarillovirales",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.75,
+      "cols": 4,
+      "gap_pct": 2.84,
+      "mean_entropy_bits": 0.342,
+      "mean_occ_pct": 97.2
+    },
+    {
+      "cohort": "nidovirales",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.0,
+      "cols": 1127,
+      "gap_pct": 66.84,
+      "mean_entropy_bits": 2.026,
+      "mean_occ_pct": 33.2
+    },
+    {
+      "cohort": "nidovirales",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.5,
+      "cols": 297,
+      "gap_pct": 26.79,
+      "mean_entropy_bits": 2.804,
+      "mean_occ_pct": 73.2
+    },
+    {
+      "cohort": "nidovirales",
+      "method": "ClustalO_RdRpScan",
+      "min_taxon_frac": 0.75,
+      "cols": 101,
+      "gap_pct": 1.96,
+      "mean_entropy_bits": 2.741,
+      "mean_occ_pct": 98.0
+    },
+    {
+      "cohort": "nidovirales",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.0,
+      "cols": 505,
+      "gap_pct": 87.12,
+      "mean_entropy_bits": 0.936,
+      "mean_occ_pct": 12.9
+    },
+    {
+      "cohort": "nidovirales",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.5,
+      "cols": 10,
+      "gap_pct": 22.34,
+      "mean_entropy_bits": 1.381,
+      "mean_occ_pct": 77.7
+    },
+    {
+      "cohort": "nidovirales",
+      "method": "SQUINT_islands_drop_private",
+      "min_taxon_frac": 0.75,
+      "cols": 4,
+      "gap_pct": 0.0,
+      "mean_entropy_bits": 0.916,
+      "mean_occ_pct": 100.0
+    }
+  ],
+  "prototype_c_permutation": [
+    {
+      "case_id": "synth_perm_birna_pair",
+      "description": "Synthetic C-A-B permutation (Birnaviridae homologs)",
+      "native_gain_nats": 102.36,
+      "native_gf_cols": 223,
+      "best_cut_frac": 0.5,
+      "best_rot_gain_nats": 203.24,
+      "best_rot_gf_cols": 439,
+      "delta_perm_nats": 100.88,
+      "scan_curve": [
+        {
+          "cut_pct": 0,
+          "comps": 1,
+          "gain_nats": 102.36,
+          "gf_cols": 223
+        },
+        {
+          "cut_pct": 10,
+          "comps": 1,
+          "gain_nats": 140.11,
+          "gf_cols": 213
+        },
+        {
+          "cut_pct": 20,
+          "comps": 1,
+          "gain_nats": 146.5,
+          "gf_cols": 312
+        },
+        {
+          "cut_pct": 30,
+          "comps": 1,
+          "gain_nats": 180.94,
+          "gf_cols": 368
+        },
+        {
+          "cut_pct": 40,
+          "comps": 1,
+          "gain_nats": 199.39,
+          "gf_cols": 403
+        },
+        {
+          "cut_pct": 50,
+          "comps": 1,
+          "gain_nats": 203.24,
+          "gf_cols": 439
+        },
+        {
+          "cut_pct": 60,
+          "comps": 1,
+          "gain_nats": 201.48,
+          "gf_cols": 412
+        },
+        {
+          "cut_pct": 70,
+          "comps": 1,
+          "gain_nats": 199.07,
+          "gf_cols": 369
+        },
+        {
+          "cut_pct": 80,
+          "comps": 1,
+          "gain_nats": 163.91,
+          "gf_cols": 321
+        },
+        {
+          "cut_pct": 90,
+          "comps": 1,
+          "gain_nats": 136.62,
+          "gf_cols": 268
+        }
+      ]
+    },
+    {
+      "case_id": "synth_perm_instho_pair",
+      "description": "Synthetic C-A-B permutation (Insthoviricetes homologs)",
+      "native_gain_nats": 2.46,
+      "native_gf_cols": 12,
+      "best_cut_frac": 0.5,
+      "best_rot_gain_nats": 7.28,
+      "best_rot_gf_cols": 75,
+      "delta_perm_nats": 4.82,
+      "scan_curve": [
+        {
+          "cut_pct": 0,
+          "comps": 1,
+          "gain_nats": 2.46,
+          "gf_cols": 12
+        },
+        {
+          "cut_pct": 10,
+          "comps": 1,
+          "gain_nats": 2.29,
+          "gf_cols": 11
+        },
+        {
+          "cut_pct": 20,
+          "comps": 1,
+          "gain_nats": 3.05,
+          "gf_cols": 32
+        },
+        {
+          "cut_pct": 30,
+          "comps": 1,
+          "gain_nats": 1.91,
+          "gf_cols": 20
+        },
+        {
+          "cut_pct": 40,
+          "comps": 1,
+          "gain_nats": 5.2,
+          "gf_cols": 71
+        },
+        {
+          "cut_pct": 50,
+          "comps": 1,
+          "gain_nats": 7.28,
+          "gf_cols": 75
+        },
+        {
+          "cut_pct": 60,
+          "comps": 1,
+          "gain_nats": 6.4,
+          "gf_cols": 81
+        },
+        {
+          "cut_pct": 70,
+          "comps": 1,
+          "gain_nats": 2.81,
+          "gf_cols": 12
+        },
+        {
+          "cut_pct": 80,
+          "comps": 1,
+          "gain_nats": 2.77,
+          "gf_cols": 14
+        },
+        {
+          "cut_pct": 90,
+          "comps": 1,
+          "gain_nats": 3.2,
+          "gf_cols": 17
+        }
+      ]
+    },
+    {
+      "case_id": "synth_perm_amari_pair",
+      "description": "Synthetic C-A-B permutation (Amarillovirales homologs)",
+      "native_gain_nats": 0.0,
+      "native_gf_cols": 0,
+      "best_cut_frac": 0.0,
+      "best_rot_gain_nats": 0.0,
+      "best_rot_gf_cols": 0,
+      "delta_perm_nats": 0.0,
+      "scan_curve": [
+        {
+          "cut_pct": 0,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 10,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 20,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 30,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 40,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 50,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 60,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 70,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 80,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 90,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        }
+      ]
+    },
+    {
+      "case_id": "real_birna_vs_permu",
+      "description": "Real cross-family C-A-B (Birnaviridae vs Permutotetraviridae)",
+      "native_gain_nats": 0.0,
+      "native_gf_cols": 0,
+      "best_cut_frac": 0.1,
+      "best_rot_gain_nats": 0.74,
+      "best_rot_gf_cols": 99,
+      "delta_perm_nats": 0.74,
+      "scan_curve": [
+        {
+          "cut_pct": 0,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 10,
+          "comps": 1,
+          "gain_nats": 0.74,
+          "gf_cols": 99
+        },
+        {
+          "cut_pct": 20,
+          "comps": 1,
+          "gain_nats": 0.02,
+          "gf_cols": 98
+        },
+        {
+          "cut_pct": 30,
+          "comps": 1,
+          "gain_nats": 0.21,
+          "gf_cols": 78
+        },
+        {
+          "cut_pct": 40,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 50,
+          "comps": 1,
+          "gain_nats": 0.06,
+          "gf_cols": 101
+        },
+        {
+          "cut_pct": 60,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 70,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 80,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 90,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        }
+      ]
+    },
+    {
+      "case_id": "real_birna_vs_amari",
+      "description": "Real cross-phylum C-A-B vs A-B-C (Birnaviridae vs Amarillovirales)",
+      "native_gain_nats": 0.0,
+      "native_gf_cols": 0,
+      "best_cut_frac": 0.0,
+      "best_rot_gain_nats": 0.0,
+      "best_rot_gf_cols": 0,
+      "delta_perm_nats": 0.0,
+      "scan_curve": [
+        {
+          "cut_pct": 0,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 10,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 20,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 30,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 40,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 50,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 60,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 70,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 80,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 90,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        }
+      ]
+    },
+    {
+      "case_id": "real_birna_vs_reov",
+      "description": "Real cross-family dsRNA C-A-B vs A-B-C (Birnaviridae vs Reovirales)",
+      "native_gain_nats": 0.0,
+      "native_gf_cols": 0,
+      "best_cut_frac": 0.0,
+      "best_rot_gain_nats": 0.0,
+      "best_rot_gf_cols": 0,
+      "delta_perm_nats": 0.0,
+      "scan_curve": [
+        {
+          "cut_pct": 0,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 10,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 20,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 30,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 40,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 50,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 60,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 70,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 80,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        },
+        {
+          "cut_pct": 90,
+          "comps": 2,
+          "gain_nats": 0.0,
+          "gf_cols": 0
+        }
+      ]
+    }
+  ],
+  "prototype_d_preflight": [
+    {
+      "filename": "ALL_NCBI_Palmdb_RdRp.Birnaviridae.0.4.fasta.CLUSTALO",
+      "num_records": 8,
+      "num_unique_ids": 8,
+      "num_duplicate_ids": 0,
+      "seqs_with_terminal_x": 8,
+      "x_fraction_pct": 15.66
+    },
+    {
+      "filename": "ALL_NCBI_Palmdb_RdRp.Permutotetraviridae.0.4.fasta.CLUSTALO",
+      "num_records": 11,
+      "num_unique_ids": 11,
+      "num_duplicate_ids": 0,
+      "seqs_with_terminal_x": 11,
+      "x_fraction_pct": 25.13
+    },
+    {
+      "filename": "ALL_NCBI_Palmdb_RdRp.Insthoviricetes.0.4.fasta.CLUSTALO",
+      "num_records": 25,
+      "num_unique_ids": 23,
+      "num_duplicate_ids": 2,
+      "seqs_with_terminal_x": 25,
+      "x_fraction_pct": 34.21
+    },
+    {
+      "filename": "ALL_NCBI_Palmdb_RdRp.Amarillovirales.0.4.fasta.CLUSTALO",
+      "num_records": 44,
+      "num_unique_ids": 44,
+      "num_duplicate_ids": 0,
+      "seqs_with_terminal_x": 44,
+      "x_fraction_pct": 36.82
+    },
+    {
+      "filename": "ALL_NCBI_Palmdb_RdRp.Nidovirales_Cter_GDD.0.4.fasta.CLUSTALO",
+      "num_records": 47,
+      "num_unique_ids": 47,
+      "num_duplicate_ids": 0,
+      "seqs_with_terminal_x": 47,
+      "x_fraction_pct": 59.63
+    },
+    {
+      "filename": "ALL_NCBI_Palmdb_RdRp.Reovirales.0.4.fasta.CLUSTALO",
+      "num_records": 56,
+      "num_unique_ids": 56,
+      "num_duplicate_ids": 0,
+      "seqs_with_terminal_x": 56,
+      "x_fraction_pct": 35.48
+    },
+    {
+      "filename": "ALL_FINAL_RdRp_cores_0.3.clstr_134.Palmdb.0.4.fasta.CLUSTALO",
+      "num_records": 157,
+      "num_unique_ids": 157,
+      "num_duplicate_ids": 0,
+      "seqs_with_terminal_x": 157,
+      "x_fraction_pct": 77.8
+    },
+    {
+      "filename": "ALL_FINAL_RdRp_cores_0.3.clstr_197.Palmdb.0.4.fasta.CLUSTALO",
+      "num_records": 59,
+      "num_unique_ids": 55,
+      "num_duplicate_ids": 4,
+      "seqs_with_terminal_x": 59,
+      "x_fraction_pct": 72.09
+    },
+    {
+      "filename": "ALL_FINAL_RdRp_cores_0.3.clstr_295.Palmdb.0.4.fasta.CLUSTALO",
+      "num_records": 39,
+      "num_unique_ids": 34,
+      "num_duplicate_ids": 5,
+      "seqs_with_terminal_x": 39,
+      "x_fraction_pct": 34.13
+    },
+    {
+      "filename": "ALL_FINAL_RdRp_cores_0.3.clstr_297.Palmdb.0.4.fasta.CLUSTALO",
+      "num_records": 18,
+      "num_unique_ids": 12,
+      "num_duplicate_ids": 6,
+      "seqs_with_terminal_x": 18,
+      "x_fraction_pct": 25.65
+    },
+    {
+      "filename": "ALL_FINAL_RdRp_cores_0.3.clstr_378.Palmdb.0.4.fasta.CLUSTALO",
+      "num_records": 19,
+      "num_unique_ids": 19,
+      "num_duplicate_ids": 0,
+      "seqs_with_terminal_x": 19,
+      "x_fraction_pct": 37.13
+    },
+    {
+      "filename": "Duplornaviricota.CLUSTALO_0.4.fasta",
+      "num_records": 160,
+      "num_unique_ids": 149,
+      "num_duplicate_ids": 11,
+      "seqs_with_terminal_x": 158,
+      "x_fraction_pct": 51.25
+    },
+    {
+      "filename": "Negarnaviricota.CLUSTALO_0.4.fasta",
+      "num_records": 242,
+      "num_unique_ids": 241,
+      "num_duplicate_ids": 1,
+      "seqs_with_terminal_x": 238,
+      "x_fraction_pct": 45.39
+    },
+    {
+      "filename": "Kitrinoviricota.CLUSTALO_0.4.fasta",
+      "num_records": 454,
+      "num_unique_ids": 435,
+      "num_duplicate_ids": 19,
+      "seqs_with_terminal_x": 0,
+      "x_fraction_pct": 0.02
+    }
+  ],
+  "prototype_e_recruitment": [
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "birnaviridae",
+      "query_id": "CAX33878.1",
+      "predicted_group": "birnaviridae",
+      "best_gain_nats": 161.16,
+      "true_group_gain_nats": 161.16
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "birnaviridae",
+      "query_id": "South",
+      "predicted_group": "birnaviridae",
+      "best_gain_nats": 218.67,
+      "true_group_gain_nats": 218.67
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "permutotetraviridae",
+      "query_id": "APG76926.1",
+      "predicted_group": "permutotetraviridae",
+      "best_gain_nats": 275.71,
+      "true_group_gain_nats": 275.71
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "permutotetraviridae",
+      "query_id": "guangxi",
+      "predicted_group": "permutotetraviridae",
+      "best_gain_nats": 30.5,
+      "true_group_gain_nats": 30.5
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "insthoviricetes",
+      "query_id": "APG77890.1",
+      "predicted_group": "insthoviricetes",
+      "best_gain_nats": 65.59,
+      "true_group_gain_nats": 65.59
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "insthoviricetes",
+      "query_id": "AED98371.1",
+      "predicted_group": "insthoviricetes",
+      "best_gain_nats": 98.34,
+      "true_group_gain_nats": 98.34
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "insthoviricetes",
+      "query_id": "QMP82367.1",
+      "predicted_group": "insthoviricetes",
+      "best_gain_nats": 34.98,
+      "true_group_gain_nats": 34.98
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "dark_clstr295",
+      "query_id": "ya20_JAAOEH010004274_1",
+      "predicted_group": "dark_clstr295",
+      "best_gain_nats": 324.89,
+      "true_group_gain_nats": 324.89
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "dark_clstr295",
+      "query_id": "ya20_JAAOEH010002593_1",
+      "predicted_group": "dark_clstr295",
+      "best_gain_nats": 317.73,
+      "true_group_gain_nats": 317.73
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "dark_clstr295",
+      "query_id": "ya20_JAAOEH010002922_1",
+      "predicted_group": "dark_clstr295",
+      "best_gain_nats": 309.38,
+      "true_group_gain_nats": 309.38
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "dark_clstr295",
+      "query_id": "ya20_JAAOEH010003458_1",
+      "predicted_group": "dark_clstr295",
+      "best_gain_nats": 239.27,
+      "true_group_gain_nats": 239.27
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "dark_clstr295",
+      "query_id": "ya20_JAAOEH010001599_1",
+      "predicted_group": "dark_clstr295",
+      "best_gain_nats": 255.52,
+      "true_group_gain_nats": 255.52
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "dark_clstr295",
+      "query_id": "ya20_JAAOEH010003526_1",
+      "predicted_group": "dark_clstr295",
+      "best_gain_nats": 454.78,
+      "true_group_gain_nats": 454.78
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "amarillovirales",
+      "query_id": "AVM87249.1",
+      "predicted_group": "amarillovirales",
+      "best_gain_nats": 12.38,
+      "true_group_gain_nats": 12.38
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "amarillovirales",
+      "query_id": "AHZ31740.1",
+      "predicted_group": "amarillovirales",
+      "best_gain_nats": 0.41,
+      "true_group_gain_nats": 0.41
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "amarillovirales",
+      "query_id": "QNM37798.1",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "amarillovirales",
+      "query_id": "QHA33723.1",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "amarillovirales",
+      "query_id": "YP_009179224.1",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "amarillovirales",
+      "query_id": "AAA64561.1",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "DECOY",
+      "query_id": "rev_0",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "DECOY",
+      "query_id": "shuf_0",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "DECOY",
+      "query_id": "rev_1",
+      "predicted_group": "amarillovirales",
+      "best_gain_nats": 1.2,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "DECOY",
+      "query_id": "shuf_1",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "DECOY",
+      "query_id": "rev_2",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "DECOY",
+      "query_id": "shuf_2",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "DECOY",
+      "query_id": "rev_3",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "DECOY",
+      "query_id": "shuf_3",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "DECOY",
+      "query_id": "rev_4",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "ancestral_root",
+      "true_group": "DECOY",
+      "query_id": "shuf_4",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "birnaviridae",
+      "query_id": "CAX33878.1",
+      "predicted_group": "birnaviridae",
+      "best_gain_nats": 131.04,
+      "true_group_gain_nats": 131.04
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "birnaviridae",
+      "query_id": "South",
+      "predicted_group": "birnaviridae",
+      "best_gain_nats": 184.01,
+      "true_group_gain_nats": 184.01
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "permutotetraviridae",
+      "query_id": "APG76926.1",
+      "predicted_group": "permutotetraviridae",
+      "best_gain_nats": 146.46,
+      "true_group_gain_nats": 146.46
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "permutotetraviridae",
+      "query_id": "guangxi",
+      "predicted_group": "permutotetraviridae",
+      "best_gain_nats": 18.96,
+      "true_group_gain_nats": 18.96
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "insthoviricetes",
+      "query_id": "APG77890.1",
+      "predicted_group": "insthoviricetes",
+      "best_gain_nats": 23.95,
+      "true_group_gain_nats": 23.95
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "insthoviricetes",
+      "query_id": "AED98371.1",
+      "predicted_group": "insthoviricetes",
+      "best_gain_nats": 63.14,
+      "true_group_gain_nats": 63.14
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "insthoviricetes",
+      "query_id": "QMP82367.1",
+      "predicted_group": "insthoviricetes",
+      "best_gain_nats": 23.34,
+      "true_group_gain_nats": 23.34
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "dark_clstr295",
+      "query_id": "ya20_JAAOEH010004274_1",
+      "predicted_group": "dark_clstr295",
+      "best_gain_nats": 171.11,
+      "true_group_gain_nats": 171.11
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "dark_clstr295",
+      "query_id": "ya20_JAAOEH010002593_1",
+      "predicted_group": "dark_clstr295",
+      "best_gain_nats": 152.59,
+      "true_group_gain_nats": 152.59
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "dark_clstr295",
+      "query_id": "ya20_JAAOEH010002922_1",
+      "predicted_group": "dark_clstr295",
+      "best_gain_nats": 151.3,
+      "true_group_gain_nats": 151.3
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "dark_clstr295",
+      "query_id": "ya20_JAAOEH010003458_1",
+      "predicted_group": "dark_clstr295",
+      "best_gain_nats": 118.38,
+      "true_group_gain_nats": 118.38
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "dark_clstr295",
+      "query_id": "ya20_JAAOEH010001599_1",
+      "predicted_group": "dark_clstr295",
+      "best_gain_nats": 132.86,
+      "true_group_gain_nats": 132.86
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "dark_clstr295",
+      "query_id": "ya20_JAAOEH010003526_1",
+      "predicted_group": "dark_clstr295",
+      "best_gain_nats": 206.8,
+      "true_group_gain_nats": 206.8
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "amarillovirales",
+      "query_id": "AVM87249.1",
+      "predicted_group": "amarillovirales",
+      "best_gain_nats": 3.26,
+      "true_group_gain_nats": 3.26
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "amarillovirales",
+      "query_id": "AHZ31740.1",
+      "predicted_group": "amarillovirales",
+      "best_gain_nats": 6.53,
+      "true_group_gain_nats": 6.53
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "amarillovirales",
+      "query_id": "QNM37798.1",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "amarillovirales",
+      "query_id": "QHA33723.1",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "amarillovirales",
+      "query_id": "YP_009179224.1",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "amarillovirales",
+      "query_id": "AAA64561.1",
+      "predicted_group": "amarillovirales",
+      "best_gain_nats": 1.64,
+      "true_group_gain_nats": 1.64
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "DECOY",
+      "query_id": "rev_0",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "DECOY",
+      "query_id": "shuf_0",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "DECOY",
+      "query_id": "rev_1",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "DECOY",
+      "query_id": "shuf_1",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "DECOY",
+      "query_id": "rev_2",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "DECOY",
+      "query_id": "shuf_2",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "DECOY",
+      "query_id": "rev_3",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "DECOY",
+      "query_id": "shuf_3",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "DECOY",
+      "query_id": "rev_4",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    },
+    {
+      "profile_mode": "extant_rep",
+      "true_group": "DECOY",
+      "query_id": "shuf_4",
+      "predicted_group": "UNASSIGNED",
+      "best_gain_nats": 0.0,
+      "true_group_gain_nats": 0.0
+    }
+  ]
+}

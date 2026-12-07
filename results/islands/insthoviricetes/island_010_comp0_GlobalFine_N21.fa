@@ -1,0 +1,46 @@
+>u12994|Negarnaviricota_Insthoviricetes_._._._. island=10 comp=0 scale=GlobalFine clade=N21 pos=1..45 cols=1069..1471 p_core=0.7903
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------FTEDNTKHNECVQ---PE----AL-A-------LLSDEF------HRKI------------
+>u24994|Negarnaviricota_Insthoviricetes_Articulavirales_._._. island=10 comp=0 scale=GlobalFine clade=N21 pos=1..26 cols=1069..1471 p_core=0.7903
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------VTGDNTKWNECLS---AK----CM-WIMVK-------------------------LE----
+>serratus|v222706-phylum:Negarnaviricota,class:Insthoviricetes,order:Articulavirales,family:Orthomyxoviridae,genus:.,species:. island=10 comp=0 scale=GlobalFine clade=N21 pos=1..40 cols=1069..1471 p_core=0.7903
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------ISGDNSKWNECLRSTA-------M-GNLVRS--LFDVEYGNERTLTAKI------------
+>pdb|4WSB|B island=10 comp=0 scale=GlobalFine clade=N21 pos=133..228 cols=1069..1471 p_core=0.7903
+------------------------TLNTMTKDAERGKLKRRAIATPGMQIRGFV-----------YFVELLA-RNICERLEQSGLPVGGNEK-------------KAKLANVIM-------------------------------MAKSTDE-------ELSYTITGDNTKWNENQN---PR----I--------F-----------------------------
+>AED98371.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=108..224 cols=1069..1471 p_core=0.7903
+SKVRMVTFKRQELWNQMRKLNTMW------KHLERGRLNRRTIATPSMLVRGFV-----------KIVEDAA-TIILENVPTSGVPVGGEEK-------------LAKLAS-----------------------------------------FHTPVTG-----LSGDQEKFNECLD---PD----AM--------R----------------LMWTIFLE----
+>AVM87618.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=169..257 cols=1069..1471 p_core=0.7903
+-------------------MT------GSLKQLERGQLLGRSIVCTSMIWKVIN--VEELCEYIV------------RE--DSAITVS----------LRKLLDV-----------------SHQDSGLK-------------------------------SLSITADNTKWNEALDM---E----MIS------------------------------------
+>AJG39085.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=84..183 cols=1069..1471 p_core=0.7903
+------------------------EFCAYLKSKERSKLHRRAIASANMILRMYF-----------EIIEKFH-LSLGKKINGSTIAQGGVEK-------------QSKITTSL---------------------------------------MLSHLSC------TEDATKWNECLA---PS----C--------FY----------------IMHDVFF-----
+>AVM87635.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=130..224 cols=1069..1471 p_core=0.7903
+------------------------SLNTMVKGKERGKINKRAIATAGMPMRAMN-----------LLIEAFA-RVLCEKSEESGLPVGGNRK-------------KAKLRSMVAWL----------------EGLK-------------------------SACLSGDNTKWNETQQ---PQ----A--------F-----------------------------
+>AVM87616.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=134..221 cols=1069..1471 p_core=0.7903
+-------------------------LSAFIKQAERGQLESRAIASPSMLFRSLI-----------VPLEELNE--------GSAVAMS-------------------------------------------------HANIFGLV---------------------GDNAKWNETISV--P-----AVC------------------------------------
+>AVM87639.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=122..228 cols=1069..1471 p_core=0.7903
+-------------------------LLSFLKNAERAKDEPRAIFTAGAVWRAQI-----------YVLERVF-MKL--------ITFG-DTKISMAAE------I-------L-------------------QG----KNVLST---------------------TGDNSKFNEGMN---PESALV-------------LDCMGL----------------EKEV
+>AWU49720.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=99..224 cols=1069..1471 p_core=0.7903
+VKVRTQKLEHEEVYNNTFK-----SFCAYLKSKERGKLERRAIASANMVLRAHL-----------HIVEKFH-LLISQSLPGSVIGVGGEEK-------------KNKILESLL-------------------------------QGFMGPG-------------TEDITKYNECLA---PE----C--------FA----------------LFHDILM-----
+>ASM94088.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=129..217 cols=1069..1471 p_core=0.7903
+-------------------MV------GFTKQLERGQKDPRAIVSCTIYFKVFVSLLEELCDSLI------------KEI--SAIKLS---K------QQKIISE-----------------FHSMPGSKL-----------A---------------------ITADNSKWNECISIP-------VVC------------------------------------
+>Hainan island=10 comp=0 scale=GlobalFine clade=N21 pos=198..302 cols=1069..1471 p_core=0.7903
+------------------------SFCSYIKHAERGKMDRRAIASPSIPLRMLL-----------KIVEEFH-LKLGKKIPGSTISIGGEEK-------------KRKIITELI---------------------------------------------------TEDAKKWNECLN---PK----L--------FY----------------MVHELFF-----
+>Xinjiang island=10 comp=0 scale=GlobalFine clade=N21 pos=177..279 cols=1069..1471 p_core=0.7903
+------------------------SFCSYIKHNERSHLKRRAIASPSIPLRAMF-----------LIVEEFH-LAISKLTPGATISIGGDEK-------------KRKIIQEMATS---------------------L---------------------------TQDATKWNECLS---PQ----L--------FG----------------MLSETFF-----
+>AJG39096.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=138..241 cols=1069..1471 p_core=0.7903
+------------------------SFASYIKHKERGKKDRRAIASPNMFLRMFL-----------YIIEEFH-LQLGKEIKGSTISIGGEEK-------------KAKITSVMS-------------------------------HLKQHTE-------------TEDATKWNECLS---PE----L--------FA----------------LMHKYLF-----
+>﻿Xinjiang island=10 comp=0 scale=GlobalFine clade=N21 pos=143..234 cols=1069..1471 p_core=0.7903
+-------------------------LSTFIKQLERGQLEARSIASPNMFFRVYVTA------------EQLAE-----SMDENAIALG----------------------------IKATKV-----G---H----Y--NILGIT---------------------GDNSKWNECINIPS-------VC------------------------------------
+>guangxi island=10 comp=0 scale=GlobalFine clade=N21 pos=122..214 cols=1069..1471 p_core=0.7903
+-------------------INTML------KTGEKAKLLRRMIASHNMLARPFV-----------MVVEEFM-FRMLSEIKESVIQVGGEVK------TEAMSGL-----------------LHALSG---R--L----------------------------VLSGDNTKWNECLS---PD----AMG------------------------L-----------
+>QMP82367.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=110..220 cols=1069..1471 p_core=0.7903
+------------------------AYGSSLKTGERGK-ERRSIASGSAQMRIAM-----------YGPETFH-LKLCKAVPNATISDGGERK-------------KHQIASEMTHSI-----LSGDLG---F----H----------------------------SLDDTKWNECMP---HE----AMA---------------------------DVFL-----
+>APG77890.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=1..93 cols=1069..1471 p_core=0.7903
+------------------------------------KKDRRAIASANSMLRLLL-----------KIVEEFS-LTLCNDIPGATISIGGDEK-------------KRKITTELGTSM---------------QDANY----------------------------TEDATKWNECMS---PL----M--------FA----------------IIFNVFL-----
+>YP_009246481.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=140..229 cols=1069..1471 p_core=0.7903
+-------------------------F-------ERGK-KSRAIF----------SVVETHARSVL-------S-----KV------------AMMAAQ-----------------------V---V--RKH------------LN---------------------GDCTKYN-AIDA---DTLLK-----V---------------------------------
+>QAY29268.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=1..94 cols=1069..1471 p_core=0.7903
+------------------------------------------IASSTMLCRPFV-----------AVAEEIV-KGILEEEDFSVIQLGGEMK------KERL-A-------M-----SSSV--------------------------------------DKKLLIAGDVSKWNECIS---PH----AMG-YLLKS--------------------------DENL
+>KAF6215709.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=115..228 cols=1069..1471 p_core=0.7903
+------------------------SFCSYIKHGERGKLKRRAIASPNIIMRIFL-----------YIIEVWH-LDFCKILKGATISIGGSEK-------------KCKIMENL-------------------------SHIYT----------------------TEDATKFNECMC---AD----G--------FALLIAKFPEDKDI--RM------------
+>QKU37010.1 island=10 comp=0 scale=GlobalFine clade=N21 pos=1..22 cols=1069..1471 p_core=0.7903
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------ISGDCTKFN-SIDPST-------L-STIVR-------------------------------

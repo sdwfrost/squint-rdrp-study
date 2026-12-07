@@ -1,0 +1,11 @@
+cohort,num_bubbles,pct_positive_macro_prime,mean_macro_prime_nats,max_macro_prime_nats,mean_abs_dHydro,mean_abs_dCharge,top_class,class_counts_json
+birnaviridae,42,76.2,0.84,4.56,0.644,0.172,Hydrophobic(AVILM),"{""Polar(STNQ)"": 10, ""Hydrophobic(AVILM)"": 26, ""Acidic(DE)"": 2, ""Basic(KRH)"": 3, ""Aromatic(FYW)"": 1}"
+permutotetraviridae,41,85.4,1.17,5.42,0.69,0.127,Hydrophobic(AVILM),"{""Hydrophobic(AVILM)"": 31, ""Basic(KRH)"": 3, ""Acidic(DE)"": 1, ""Polar(STNQ)"": 6}"
+insthoviricetes,136,80.9,1.21,5.79,0.862,0.129,Hydrophobic(AVILM),"{""Polar(STNQ)"": 27, ""Hydrophobic(AVILM)"": 100, ""Basic(KRH)"": 5, ""Acidic(DE)"": 2, ""Special(GPC)"": 2}"
+dark_clstr295,141,78.0,0.92,4.05,0.814,0.162,Hydrophobic(AVILM),"{""Polar(STNQ)"": 21, ""Aromatic(FYW)"": 4, ""Hydrophobic(AVILM)"": 83, ""Acidic(DE)"": 6, ""Basic(KRH)"": 21, ""Special(GPC)"": 6}"
+amarillovirales,208,81.7,1.18,5.22,0.759,0.127,Hydrophobic(AVILM),"{""Polar(STNQ)"": 35, ""Hydrophobic(AVILM)"": 150, ""Basic(KRH)"": 12, ""Special(GPC)"": 4, ""Acidic(DE)"": 5, ""Aromatic(FYW)"": 2}"
+nidovirales,107,81.3,1.29,7.17,0.733,0.111,Hydrophobic(AVILM),"{""Hydrophobic(AVILM)"": 81, ""Polar(STNQ)"": 14, ""Basic(KRH)"": 3, ""Acidic(DE)"": 2, ""Aromatic(FYW)"": 5, ""Special(GPC)"": 2}"
+reovirales,351,77.5,1.06,6.77,0.899,0.143,Hydrophobic(AVILM),"{""Polar(STNQ)"": 64, ""Basic(KRH)"": 15, ""Aromatic(FYW)"": 10, ""Hydrophobic(AVILM)"": 245, ""Acidic(DE)"": 7, ""Special(GPC)"": 10}"
+duplornaviricota,759,77.9,1.06,10.15,0.868,0.147,Hydrophobic(AVILM),"{""Polar(STNQ)"": 113, ""Hydrophobic(AVILM)"": 549, ""Special(GPC)"": 20, ""Basic(KRH)"": 42, ""Acidic(DE)"": 21, ""Aromatic(FYW)"": 14}"
+negarnaviricota,1148,77.9,1.12,7.54,0.776,0.136,Hydrophobic(AVILM),"{""Polar(STNQ)"": 233, ""Hydrophobic(AVILM)"": 771, ""Basic(KRH)"": 63, ""Acidic(DE)"": 46, ""Special(GPC)"": 23, ""Aromatic(FYW)"": 12}"
+kitrinoviricota,1757,76.6,0.83,8.26,0.833,0.154,Hydrophobic(AVILM),"{""Hydrophobic(AVILM)"": 1209, ""Special(GPC)"": 70, ""Basic(KRH)"": 134, ""Polar(STNQ)"": 234, ""Acidic(DE)"": 72, ""Aromatic(FYW)"": 38}"

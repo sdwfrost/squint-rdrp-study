@@ -1,0 +1,7 @@
+cohort,variant,num_sequences,runtime_s,trimmed_seqs,trimmed_x_chars,num_components,total_cols,global_fine_cols,clade_local_cols,private_cols,horizon_bubbles,mean_core_posterior,raw_null_nats,provenance_nats,net_gain_nats,compression_pct,pair_precision,pair_recall,pair_f1,exact_col_tc,genome_class,purity_pct,decoy_total,decoy_false_merges,decoy_specificity_pct
+duplornaviricota,trim_terminal_x,149,34.127,147,85632,6,28857,2980,11521,14356,759,0.7381,249241.7,225944.8,23296.9,9.35,,,,,dsRNA,100.0,,,
+negarnaviricota,trim_terminal_x,241,43.022,237,115072,3,35694,2950,16091,16653,1148,0.7293,412261.3,365526.1,46735.1,11.34,,,,,-ssRNA,86.72,,,
+kitrinoviricota,trim_terminal_x,435,77.745,0,0,3,55033,1968,23825,29240,1757,0.7769,663970.4,588493.9,75476.5,11.37,,,,,+ssRNA,40.23,,,
+mixed_5groups_blind,trim_terminal_x,133,25.962,0,0,5,19976,2376,8069,9531,560,0.7397,185123.4,165316.5,19806.9,10.7,,,,,,82.71,,,
+dark_5clusters_blind,trim_terminal_x,277,7.991,0,0,2,11836,614,4429,6793,291,0.9011,193989.4,132951.2,61038.2,31.46,,,,,,63.54,,,
+decoy_calibration_pool,trim_terminal_x,72,12.11,0,0,20,18448,2436,3209,12803,261,0.8504,109354.2,101091.5,8262.7,7.56,,,,,,100.0,30,15,50.0

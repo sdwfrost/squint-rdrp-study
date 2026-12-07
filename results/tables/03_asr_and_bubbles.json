@@ -1,0 +1,334 @@
+{
+  "asr_summary": [
+    {
+      "cohort": "birnaviridae",
+      "num_internal_nodes": 7,
+      "root_label": "N6",
+      "runtime_ml_s": 1.275,
+      "runtime_noopt_s": 0.091,
+      "lnL_noopt": -4730.63,
+      "lnL_ml": -4707.86,
+      "delta_lnL": 22.77,
+      "tree_length_noopt": 4.702,
+      "tree_length_ml": 8.25,
+      "root_motifs": {
+        "Amotif": {
+          "reconstructed_root_seq": "FSLDLEKGEA",
+          "mean_root_pmax": 0.8846,
+          "cols": [
+            855,
+            856,
+            857,
+            858,
+            859,
+            860,
+            861,
+            862,
+            863,
+            864
+          ]
+        },
+        "Bmotif": {
+          "reconstructed_root_seq": "PGQGSGNAWTFLINHLIS",
+          "mean_root_pmax": 0.8517,
+          "cols": [
+            931,
+            932,
+            933,
+            934,
+            935,
+            936,
+            937,
+            938,
+            939,
+            940,
+            941,
+            942,
+            943,
+            944,
+            945,
+            946,
+            947,
+            948
+          ]
+        },
+        "Cmotif": {
+          "reconstructed_root_seq": "YAD",
+          "mean_root_pmax": 0.9702,
+          "cols": [
+            767,
+            768,
+            769
+          ]
+        }
+      }
+    },
+    {
+      "cohort": "permutotetraviridae",
+      "num_internal_nodes": 10,
+      "root_label": "N9",
+      "runtime_ml_s": 2.234,
+      "runtime_noopt_s": 0.124,
+      "lnL_noopt": -8243.64,
+      "lnL_ml": -8183.57,
+      "delta_lnL": 60.07,
+      "tree_length_noopt": 6.229,
+      "tree_length_ml": 8.326,
+      "root_motifs": {}
+    },
+    {
+      "cohort": "insthoviricetes",
+      "num_internal_nodes": 22,
+      "root_label": "N21",
+      "runtime_ml_s": 13.851,
+      "runtime_noopt_s": 0.465,
+      "lnL_noopt": -16962.0,
+      "lnL_ml": -16775.96,
+      "delta_lnL": 186.04,
+      "tree_length_noopt": 12.291,
+      "tree_length_ml": 23.475,
+      "root_motifs": {
+        "Amotif": {
+          "reconstructed_root_seq": "GDNTKW-",
+          "mean_root_pmax": 0.9482,
+          "cols": [
+            1349,
+            1350,
+            1351,
+            1352,
+            1353,
+            1354,
+            1356
+          ]
+        },
+        "Bmotif": {
+          "reconstructed_root_seq": "YGMLMGMFNS-S-LV",
+          "mean_root_pmax": 0.9062,
+          "cols": [
+            2101,
+            2102,
+            2103,
+            2104,
+            2105,
+            2106,
+            2107,
+            2108,
+            2109,
+            2110,
+            2117,
+            2118,
+            2130,
+            2131,
+            2132
+          ]
+        },
+        "Cmotif": {
+          "reconstructed_root_seq": "SSD",
+          "mean_root_pmax": 0.9996,
+          "cols": [
+            2298,
+            2299,
+            2300
+          ]
+        }
+      }
+    },
+    {
+      "cohort": "dark_clstr295",
+      "num_internal_nodes": 33,
+      "root_label": "N32",
+      "runtime_ml_s": 15.099,
+      "runtime_noopt_s": 0.639,
+      "lnL_noopt": -17323.39,
+      "lnL_ml": -17223.38,
+      "delta_lnL": 100.01,
+      "tree_length_noopt": 11.397,
+      "tree_length_ml": 15.079,
+      "root_motifs": {}
+    }
+  ],
+  "asr_site_stats": [
+    {
+      "cohort": "birnaviridae",
+      "site_category": "Motif_ABC",
+      "num_node_sites": 217,
+      "mean_p_max": 0.9191,
+      "mean_H_bits": 0.3651
+    },
+    {
+      "cohort": "birnaviridae",
+      "site_category": "GlobalFine_nonMotif",
+      "num_node_sites": 1954,
+      "mean_p_max": 0.7717,
+      "mean_H_bits": 1.0181
+    },
+    {
+      "cohort": "birnaviridae",
+      "site_category": "CladeLocalFine",
+      "num_node_sites": 927,
+      "mean_p_max": 0.6051,
+      "mean_H_bits": 1.6759
+    },
+    {
+      "cohort": "permutotetraviridae",
+      "site_category": "GlobalFine_nonMotif",
+      "num_node_sites": 3743,
+      "mean_p_max": 0.7576,
+      "mean_H_bits": 1.0603
+    },
+    {
+      "cohort": "permutotetraviridae",
+      "site_category": "CladeLocalFine",
+      "num_node_sites": 1172,
+      "mean_p_max": 0.6324,
+      "mean_H_bits": 1.5577
+    },
+    {
+      "cohort": "insthoviricetes",
+      "site_category": "Motif_ABC",
+      "num_node_sites": 472,
+      "mean_p_max": 0.9305,
+      "mean_H_bits": 0.3174
+    },
+    {
+      "cohort": "insthoviricetes",
+      "site_category": "GlobalFine_nonMotif",
+      "num_node_sites": 5008,
+      "mean_p_max": 0.7253,
+      "mean_H_bits": 1.1961
+    },
+    {
+      "cohort": "insthoviricetes",
+      "site_category": "CladeLocalFine",
+      "num_node_sites": 2357,
+      "mean_p_max": 0.616,
+      "mean_H_bits": 1.6515
+    },
+    {
+      "cohort": "dark_clstr295",
+      "site_category": "GlobalFine_nonMotif",
+      "num_node_sites": 10629,
+      "mean_p_max": 0.8987,
+      "mean_H_bits": 0.4353
+    },
+    {
+      "cohort": "dark_clstr295",
+      "site_category": "CladeLocalFine",
+      "num_node_sites": 1119,
+      "mean_p_max": 0.6866,
+      "mean_H_bits": 1.2855
+    }
+  ],
+  "bubble_summary": [
+    {
+      "cohort": "birnaviridae",
+      "num_bubbles": 42,
+      "pct_positive_macro_prime": 76.2,
+      "mean_macro_prime_nats": 0.84,
+      "max_macro_prime_nats": 4.56,
+      "mean_abs_dHydro": 0.644,
+      "mean_abs_dCharge": 0.172,
+      "top_class": "Hydrophobic(AVILM)",
+      "class_counts_json": "{\"Polar(STNQ)\": 10, \"Hydrophobic(AVILM)\": 26, \"Acidic(DE)\": 2, \"Basic(KRH)\": 3, \"Aromatic(FYW)\": 1}"
+    },
+    {
+      "cohort": "permutotetraviridae",
+      "num_bubbles": 41,
+      "pct_positive_macro_prime": 85.4,
+      "mean_macro_prime_nats": 1.17,
+      "max_macro_prime_nats": 5.42,
+      "mean_abs_dHydro": 0.69,
+      "mean_abs_dCharge": 0.127,
+      "top_class": "Hydrophobic(AVILM)",
+      "class_counts_json": "{\"Hydrophobic(AVILM)\": 31, \"Basic(KRH)\": 3, \"Acidic(DE)\": 1, \"Polar(STNQ)\": 6}"
+    },
+    {
+      "cohort": "insthoviricetes",
+      "num_bubbles": 136,
+      "pct_positive_macro_prime": 80.9,
+      "mean_macro_prime_nats": 1.21,
+      "max_macro_prime_nats": 5.79,
+      "mean_abs_dHydro": 0.862,
+      "mean_abs_dCharge": 0.129,
+      "top_class": "Hydrophobic(AVILM)",
+      "class_counts_json": "{\"Polar(STNQ)\": 27, \"Hydrophobic(AVILM)\": 100, \"Basic(KRH)\": 5, \"Acidic(DE)\": 2, \"Special(GPC)\": 2}"
+    },
+    {
+      "cohort": "dark_clstr295",
+      "num_bubbles": 141,
+      "pct_positive_macro_prime": 78.0,
+      "mean_macro_prime_nats": 0.92,
+      "max_macro_prime_nats": 4.05,
+      "mean_abs_dHydro": 0.814,
+      "mean_abs_dCharge": 0.162,
+      "top_class": "Hydrophobic(AVILM)",
+      "class_counts_json": "{\"Polar(STNQ)\": 21, \"Aromatic(FYW)\": 4, \"Hydrophobic(AVILM)\": 83, \"Acidic(DE)\": 6, \"Basic(KRH)\": 21, \"Special(GPC)\": 6}"
+    },
+    {
+      "cohort": "amarillovirales",
+      "num_bubbles": 208,
+      "pct_positive_macro_prime": 81.7,
+      "mean_macro_prime_nats": 1.18,
+      "max_macro_prime_nats": 5.22,
+      "mean_abs_dHydro": 0.759,
+      "mean_abs_dCharge": 0.127,
+      "top_class": "Hydrophobic(AVILM)",
+      "class_counts_json": "{\"Polar(STNQ)\": 35, \"Hydrophobic(AVILM)\": 150, \"Basic(KRH)\": 12, \"Special(GPC)\": 4, \"Acidic(DE)\": 5, \"Aromatic(FYW)\": 2}"
+    },
+    {
+      "cohort": "nidovirales",
+      "num_bubbles": 107,
+      "pct_positive_macro_prime": 81.3,
+      "mean_macro_prime_nats": 1.29,
+      "max_macro_prime_nats": 7.17,
+      "mean_abs_dHydro": 0.733,
+      "mean_abs_dCharge": 0.111,
+      "top_class": "Hydrophobic(AVILM)",
+      "class_counts_json": "{\"Hydrophobic(AVILM)\": 81, \"Polar(STNQ)\": 14, \"Basic(KRH)\": 3, \"Acidic(DE)\": 2, \"Aromatic(FYW)\": 5, \"Special(GPC)\": 2}"
+    },
+    {
+      "cohort": "reovirales",
+      "num_bubbles": 351,
+      "pct_positive_macro_prime": 77.5,
+      "mean_macro_prime_nats": 1.06,
+      "max_macro_prime_nats": 6.77,
+      "mean_abs_dHydro": 0.899,
+      "mean_abs_dCharge": 0.143,
+      "top_class": "Hydrophobic(AVILM)",
+      "class_counts_json": "{\"Polar(STNQ)\": 64, \"Basic(KRH)\": 15, \"Aromatic(FYW)\": 10, \"Hydrophobic(AVILM)\": 245, \"Acidic(DE)\": 7, \"Special(GPC)\": 10}"
+    },
+    {
+      "cohort": "duplornaviricota",
+      "num_bubbles": 759,
+      "pct_positive_macro_prime": 77.9,
+      "mean_macro_prime_nats": 1.06,
+      "max_macro_prime_nats": 10.15,
+      "mean_abs_dHydro": 0.868,
+      "mean_abs_dCharge": 0.147,
+      "top_class": "Hydrophobic(AVILM)",
+      "class_counts_json": "{\"Polar(STNQ)\": 113, \"Hydrophobic(AVILM)\": 549, \"Special(GPC)\": 20, \"Basic(KRH)\": 42, \"Acidic(DE)\": 21, \"Aromatic(FYW)\": 14}"
+    },
+    {
+      "cohort": "negarnaviricota",
+      "num_bubbles": 1148,
+      "pct_positive_macro_prime": 77.9,
+      "mean_macro_prime_nats": 1.12,
+      "max_macro_prime_nats": 7.54,
+      "mean_abs_dHydro": 0.776,
+      "mean_abs_dCharge": 0.136,
+      "top_class": "Hydrophobic(AVILM)",
+      "class_counts_json": "{\"Polar(STNQ)\": 233, \"Hydrophobic(AVILM)\": 771, \"Basic(KRH)\": 63, \"Acidic(DE)\": 46, \"Special(GPC)\": 23, \"Aromatic(FYW)\": 12}"
+    },
+    {
+      "cohort": "kitrinoviricota",
+      "num_bubbles": 1757,
+      "pct_positive_macro_prime": 76.6,
+      "mean_macro_prime_nats": 0.83,
+      "max_macro_prime_nats": 8.26,
+      "mean_abs_dHydro": 0.833,
+      "mean_abs_dCharge": 0.154,
+      "top_class": "Hydrophobic(AVILM)",
+      "class_counts_json": "{\"Hydrophobic(AVILM)\": 1209, \"Special(GPC)\": 70, \"Basic(KRH)\": 134, \"Polar(STNQ)\": 234, \"Acidic(DE)\": 72, \"Aromatic(FYW)\": 38}"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+cohort,num_sequences,total_cols,flat_fasta_bytes,hnex_bytes,hdb_bytes,hnex_vs_fasta_ratio,hdb_vs_fasta_ratio,convert_to_hdb_ms,roundtrip_inspect_exact
+birnaviridae,8,2082,16755,124927,204800,0.13,0.08,23.2,True
+permutotetraviridae,11,2061,22808,147464,225280,0.15,0.1,20.4,True
+insthoviricetes,23,3688,85322,387273,466944,0.22,0.18,39.9,True
+dark_clstr295,34,3580,122496,415790,479232,0.29,0.26,26.6,True
+amarillovirales,44,6238,275346,842721,864256,0.33,0.32,35.2,True
+nidovirales,47,6256,295494,740242,663552,0.4,0.45,31.3,True
+reovirales,56,10245,263226,928944,1187840,0.28,0.22,42.6,True
+mixed_5groups_blind,133,19976,755799,1632031,2260992,0.46,0.33,65.1,True
+duplornaviricota,149,28857,1739393,2375763,3395584,0.73,0.51,105.9,True
+negarnaviricota,241,35694,4108470,6838077,6266880,0.6,0.66,168.7,True
+dark_5clusters_blind,277,11836,2753938,4052862,2048000,0.68,1.34,68.8,True
+kitrinoviricota,435,55033,21882409,28613693,11608064,0.76,1.89,320.3,True

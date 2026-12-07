@@ -1,0 +1,11 @@
+cohort,site_category,num_node_sites,mean_p_max,mean_H_bits
+birnaviridae,Motif_ABC,217,0.9191,0.3651
+birnaviridae,GlobalFine_nonMotif,1954,0.7717,1.0181
+birnaviridae,CladeLocalFine,927,0.6051,1.6759
+permutotetraviridae,GlobalFine_nonMotif,3743,0.7576,1.0603
+permutotetraviridae,CladeLocalFine,1172,0.6324,1.5577
+insthoviricetes,Motif_ABC,472,0.9305,0.3174
+insthoviricetes,GlobalFine_nonMotif,5008,0.7253,1.1961
+insthoviricetes,CladeLocalFine,2357,0.616,1.6515
+dark_clstr295,GlobalFine_nonMotif,10629,0.8987,0.4353
+dark_clstr295,CladeLocalFine,1119,0.6866,1.2855
