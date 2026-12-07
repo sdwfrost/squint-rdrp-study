@@ -1,0 +1,9 @@
+mode_id,mode_label,cli_flags,mean_precision,mean_prec_union_mafft,mean_recall,mean_pair_f1,mean_tc,mean_cons_h15_recall,mean_cons_all_recall,mean_disagree_recall,total_cohort_runtime_s,decoy_components,decoy_real_fp,decoy_shuf_singletons,decoy_runtime_s
+baseline_no_rescue,"Baseline (h=0.50, no rescue)",--sensitivity strict --no-profile-rescue,0.967833,0.987295,0.460117,0.6029,0.102717,0.763433,0.548883,0.020755,19.939,31,0,15,14.701
+strict_default,"Strict default (h=0.50, rescue=1)",--sensitivity strict,0.962917,0.983993,0.47075,0.6158,0.102817,0.813006,0.564056,0.021417,19.733,31,0,15,14.316
+balanced,"Balanced (h=0.35, rescue=1)",--sensitivity balanced,0.942533,0.973575,0.536467,0.668883,0.149733,0.868762,0.643636,0.039281,19.592,31,0,15,13.315
+sensitive,"Sensitive (h=0.25, rescue=1)",--sensitivity sensitive,0.924733,0.960655,0.582483,0.702,0.17675,0.914816,0.698131,0.060933,18.639,31,0,15,13.275
+max_f1_no_rescue,"Max-F1 ablation (h=0.15, no rescue)",--sensitivity max-f1 --no-profile-rescue,0.897483,0.943216,0.632583,0.732017,0.2099,0.925004,0.754152,0.100821,18.42,31,0,15,13.008
+max_f1,"Max-F1 (h=0.15, rescue=2)",--sensitivity max-f1,0.895567,0.940833,0.64355,0.74075,0.213367,0.942683,0.770105,0.102262,18.844,31,0,15,13.252
+horizon_005,"Horizon 0.05 (h=0.05, rescue=2)",--horizon 0.05,0.845833,0.899635,0.6894,0.754683,0.2395,0.954742,0.820231,0.136165,19.399,31,0,15,13.756
+mafft_linsi,MAFFT L-INS-i (reference),mafft --localpair --maxiterate 1000,0.799683,1.0,0.80305,0.80135,0.331467,1.0,1.0,1.0,0.0,1,44,0,0.0

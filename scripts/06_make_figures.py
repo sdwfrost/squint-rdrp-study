@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate v2 Figures S1–S6 (PDF, SVG, and 300-DPI PNG) for the SQUINT x RdRp-scan supplementary study."""
+"""Generate v2 Figures S1–S7 (PDF, SVG, and 300-DPI PNG) for the SQUINT x RdRp-scan supplementary study."""
 import csv
 import json
 import os
@@ -796,6 +796,191 @@ def make_fig_s6():
     save_fig(fig, "figS6_new_feature_prototypes")
 
 
+def make_fig_s7():
+    """Figure S7: PR #7 Profile-to-Profile MDL Corridor Rescue & Bayes/MEA Sensitivity Pareto Frontier."""
+    par = json.load(open(os.path.join(TABLES_DIR, "05b_sensitivity_pareto.json")))
+    smap = {r["mode_id"]: r for r in par["summary"]}
+    cmap = {(r["mode_id"], r["cohort"]): r for r in par["by_cohort"]}
+
+    fig, axes = plt.subplots(2, 2, figsize=(11.2, 8.2))
+    plt.subplots_adjust(wspace=0.28, hspace=0.34)
+
+    # Panel A: Precision-Recall Pareto Frontier with Iso-F1 Contours
+    ax = axes[0, 0]
+    add_panel_label(ax, "A")
+    rr = np.linspace(0.42, 0.86, 200)
+    for f1_iso in (0.60, 0.65, 0.70, 0.75, 0.80):
+        pp = (f1_iso * rr) / np.maximum(2.0 * rr - f1_iso, 1e-6)
+        mask = (pp >= 0.745) & (pp <= 0.995)
+        if np.any(mask):
+            ax.plot(rr[mask], pp[mask], linestyle=":", color="#BBBBBB", lw=0.9, zorder=1)
+            # Place label neatly near y=0.753 inside the plot area
+            idx_lbl = np.argmin(np.abs(pp - 0.753))
+            if mask[idx_lbl] and rr[idx_lbl] < 0.83:
+                ax.text(rr[idx_lbl] + 0.004, 0.750, f"F1={f1_iso:.2f}",
+                        fontsize=6.3, color="#888888", ha="left", va="bottom")
+
+    ladder = [
+        ("baseline_no_rescue", "Baseline\n(no rescue)", (-0.006, -0.032), "center"),
+        ("strict_default", "strict\n(default)", (0.013, 0.011), "left"),
+        ("balanced", "balanced\n(h=0.35)", (0.013, 0.009), "left"),
+        ("sensitive", "sensitive\n(h=0.25)", (0.013, 0.009), "left"),
+        ("max_f1", "max-f1\n(h=0.15)", (0.014, 0.006), "left"),
+        ("horizon_005", "h=0.05", (0.013, 0.004), "left"),
+    ]
+    xs = [smap[m]["mean_recall"] for m, _, _, _ in ladder]
+    ys = [smap[m]["mean_precision"] for m, _, _, _ in ladder]
+    ax.plot(xs, ys, "-o", color=PAL["blue"], lw=2.0, ms=6.2, markeredgecolor="#111", markeredgewidth=0.6,
+            zorder=4, label="SQUINT PR #7 Pareto frontier")
+
+    # Highlight max_f1_no_rescue open marker
+    nr = smap["max_f1_no_rescue"]
+    ax.plot(nr["mean_recall"], nr["mean_precision"], "o", color="white", markeredgecolor=PAL["blue"],
+            markeredgewidth=1.4, ms=5.8, zorder=5, label="max-f1 without rescue")
+
+    for mid, lbl, (dx, dy), ha in ladder:
+        r = smap[mid]
+        ax.annotate(
+            lbl,
+            xy=(r["mean_recall"], r["mean_precision"]),
+            xytext=(r["mean_recall"] + dx, r["mean_precision"] + dy),
+            fontsize=6.8,
+            fontweight="bold" if mid in ("strict_default", "max_f1") else "normal",
+            color=PAL["dark"],
+            ha=ha,
+            va="center",
+            arrowprops=dict(arrowstyle="-", color="#888888", lw=0.7) if mid == "baseline_no_rescue" else None,
+        )
+
+    # MAFFT L-INS-i point
+    mf = smap["mafft_linsi"]
+    ax.plot(mf["mean_recall"], mf["mean_precision"], "D", color=PAL["vermilion"], ms=7.2,
+            markeredgecolor="#111", markeredgewidth=0.7, zorder=5, label="MAFFT L-INS-i (reference)")
+    ax.annotate(
+        "MAFFT L-INS-i\n(88/88 decoy merge)",
+        xy=(mf["mean_recall"], mf["mean_precision"]),
+        xytext=(mf["mean_recall"] - 0.018, mf["mean_precision"] + 0.036),
+        fontsize=6.9,
+        fontweight="bold",
+        color=PAL["vermilion"],
+        ha="center",
+        va="bottom",
+        arrowprops=dict(arrowstyle="->", color=PAL["vermilion"], lw=0.8),
+    )
+
+    ax.text(
+        0.432, 0.800,
+        "Every SQUINT operating point:\n0/44 real-vs-decoy FP\n15/15 shuffled singletons",
+        fontsize=7.0,
+        color=PAL["green"],
+        fontweight="bold",
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#F0FAF6", edgecolor=PAL["green"], lw=0.8),
+    )
+    ax.set_xlim(0.415, 0.865)
+    ax.set_ylim(0.74, 1.005)
+    ax.set_xlabel("Mean Pair Recall (vs. ClustalO ref)")
+    ax.set_ylabel("Mean Pair Precision (vs. ClustalO ref)")
+    ax.set_title("Precision–Recall Pareto Frontier (6 RdRp-scan Cohorts)")
+    ax.legend(loc="upper right", fontsize=6.8)
+
+    # Panel B: Per-Cohort Pair F1 Across Sensitivity Modes vs MAFFT
+    ax = axes[0, 1]
+    add_panel_label(ax, "B")
+    coh_order = [
+        ("birnaviridae", "Birna\n(N=8)"),
+        ("permutotetraviridae", "Permuto\n(N=12)"),
+        ("insthoviricetes", "Instho\n(N=25)"),
+        ("dark_clstr295", "Dark 295\n(N=27)"),
+        ("amarillovirales", "Amarillo\n(N=44)"),
+        ("nidovirales", "Nido\n(N=47)"),
+    ]
+    bar_modes = [
+        ("baseline_no_rescue", "Baseline", PAL["gray"]),
+        ("strict_default", "strict (default)", PAL["sky"]),
+        ("sensitive", "sensitive (h=.25)", PAL["blue"]),
+        ("max_f1", "max-f1 (h=.15)", PAL["green"]),
+        ("mafft_linsi", "MAFFT L-INS-i", PAL["vermilion"]),
+    ]
+    xc = np.arange(len(coh_order))
+    bw = 0.165
+    for mi, (mid, mlbl, mcol) in enumerate(bar_modes):
+        vals = [cmap[(mid, ck)]["pair_f1"] for ck, _ in coh_order]
+        offs = (mi - 2.0) * bw
+        ax.bar(xc + offs, vals, bw, color=mcol, edgecolor="#222", lw=0.45, label=mlbl)
+    ax.set_xticks(xc)
+    ax.set_xticklabels([cl for _, cl in coh_order], fontsize=7.6)
+    ax.set_ylabel("Pair F1 (vs. ClustalO ref)")
+    ax.set_ylim(0.0, 1.15)
+    ax.set_title("Per-Cohort Pair F1 Across Sensitivity Ladder")
+    ax.legend(loc="upper right", ncol=2, fontsize=6.6)
+
+    # Panel C: Conserved Consensus Signal vs. ClustalO/MAFFT-Disagree Ambiguity
+    ax = axes[1, 0]
+    add_panel_label(ax, "C")
+    x_modes = [
+        ("baseline_no_rescue", "Base\n(h=.50)"),
+        ("strict_default", "strict\n(h=.50)"),
+        ("balanced", "bal.\n(h=.35)"),
+        ("sensitive", "sens.\n(h=.25)"),
+        ("max_f1", "max-f1\n(h=.15)"),
+        ("horizon_005", "h=.05"),
+    ]
+    xi = np.arange(len(x_modes))
+    y_consh = [100.0 * smap[m]["mean_cons_h15_recall"] for m, _ in x_modes]
+    y_consa = [100.0 * smap[m]["mean_cons_all_recall"] for m, _ in x_modes]
+    y_dis = [100.0 * smap[m]["mean_disagree_recall"] for m, _ in x_modes]
+    y_um = [100.0 * smap[m]["mean_prec_union_mafft"] for m, _ in x_modes]
+
+    ax.plot(xi, y_um, "--^", color=PAL["purple"], lw=1.6, ms=5.2, label=r"Precision vs. ClustalO $\cup$ MAFFT")
+    ax.plot(xi, y_consh, "-o", color=PAL["green"], lw=2.0, ms=5.8, label="Conserved consensus recall (H < 1.5)")
+    ax.plot(xi, y_consa, "-s", color=PAL["blue"], lw=1.8, ms=5.2, label=r"All consensus recall (ClustalO $\cap$ MAFFT)")
+    ax.plot(xi, y_dis, "-d", color=PAL["vermilion"], lw=1.8, ms=5.2, label=r"Ambiguous pairs aligned (ClustalO $\neq$ MAFFT)")
+
+    for i_pt in (0, 1, 4, 5):
+        ax.text(xi[i_pt], y_consh[i_pt] - 6.0 if i_pt == 0 else y_consh[i_pt] + 3.0,
+                f"{y_consh[i_pt]:.1f}%", ha="center", fontsize=6.8, fontweight="bold", color=PAL["green"])
+        ax.text(xi[i_pt], y_dis[i_pt] + 2.8, f"{y_dis[i_pt]:.1f}%",
+                ha="center", fontsize=6.7, color=PAL["vermilion"])
+
+    ax.set_xticks(xi)
+    ax.set_xticklabels([lbl for _, lbl in x_modes], fontsize=7.6)
+    ax.set_ylabel("Percentage (%)")
+    ax.set_ylim(0, 108)
+    ax.set_title("Conserved Consensus Recovery vs. Ambiguous-Pair Refusal")
+    ax.legend(loc="center left", bbox_to_anchor=(0.01, 0.34), fontsize=6.7)
+
+    # Panel D: Isolated Ablation of Profile-to-Profile Corridor Rescue on Deep Viral Orders
+    ax = axes[1, 1]
+    add_panel_label(ax, "D")
+    ab_groups = [
+        ("amarillovirales", "baseline_no_rescue", "strict_default", "cons_h15_recall", "Amarillo\nstrict\nCons(H<1.5)"),
+        ("amarillovirales", "max_f1_no_rescue", "max_f1", "pair_f1", "Amarillo\nmax-f1\nPair F1"),
+        ("nidovirales", "baseline_no_rescue", "strict_default", "cons_h15_recall", "Nido\nstrict\nCons(H<1.5)"),
+        ("nidovirales", "max_f1_no_rescue", "max_f1", "pair_f1", "Nido\nmax-f1\nPair F1"),
+    ]
+    xa = np.arange(len(ab_groups))
+    wa = 0.34
+    v_off = [100.0 * cmap[(m0, c)][met] for c, m0, m1, met, _ in ab_groups]
+    v_on = [100.0 * cmap[(m1, c)][met] for c, m0, m1, met, _ in ab_groups]
+    ax.bar(xa - wa / 2, v_off, wa, color="#BBBBBB", edgecolor="#222", lw=0.5, label="Without profile corridor rescue")
+    ax.bar(xa + wa / 2, v_on, wa, color=PAL["blue"], edgecolor="#222", lw=0.5, label="With profile corridor rescue")
+    for k in range(len(ab_groups)):
+        delta = round(v_on[k], 1) - round(v_off[k], 1)
+        ax.text(xa[k] - wa / 2, v_off[k] + 1.5, f"{v_off[k]:.1f}", ha="center", fontsize=6.9, color="#444")
+        ax.text(xa[k] + wa / 2, v_on[k] + 1.5, f"{v_on[k]:.1f}", ha="center", fontsize=6.9, fontweight="bold", color=PAL["blue"])
+        ax.text(xa[k], max(v_off[k], v_on[k]) + 7.2, f"+{delta:.1f} pts",
+                ha="center", fontsize=7.3, fontweight="bold", color=PAL["green"],
+                bbox=dict(boxstyle="round,pad=0.18", facecolor="#F0FAF6", edgecolor=PAL["green"], lw=0.6))
+    ax.set_xticks(xa)
+    ax.set_xticklabels([lbl for _, _, _, _, lbl in ab_groups], fontsize=7.5)
+    ax.set_ylabel("Score (%)")
+    ax.set_ylim(0, 102)
+    ax.set_title("Profile Corridor Rescue Ablation on Deep Viral Orders")
+    ax.legend(loc="upper right", fontsize=7.0)
+
+    save_fig(fig, "figS7_sensitivity_pareto")
+
+
 def main():
     make_fig_s1()
     make_fig_s2()
@@ -803,7 +988,8 @@ def main():
     make_fig_s4()
     make_fig_s5()
     make_fig_s6()
-    print("\nAll 6 v2 publication-grade figures generated cleanly!", flush=True)
+    make_fig_s7()
+    print("\nAll 7 publication-grade figures generated cleanly!", flush=True)
 
 
 if __name__ == "__main__":

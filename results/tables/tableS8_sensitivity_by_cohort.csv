@@ -1,0 +1,49 @@
+mode_id,mode_label,cohort,num_columns,num_global_fine_cols,pair_precision,prec_union_mafft,pair_recall,pair_f1,exact_col_tc,cons_h15_recall,cons_all_recall,disagree_recall,runtime_s
+baseline_no_rescue,"Baseline (h=0.50, no rescue)",birnaviridae,2082,372,0.9632,0.9851,0.5253,0.6799,0.1179,0.802682,0.644423,0.030943,1.471
+baseline_no_rescue,"Baseline (h=0.50, no rescue)",permutotetraviridae,2061,453,0.9901,0.995278,0.6658,0.7962,0.1714,0.862968,0.726941,0.046341,0.721
+baseline_no_rescue,"Baseline (h=0.50, no rescue)",insthoviricetes,3865,1225,0.9731,0.983458,0.4149,0.5817,0.0447,0.828489,0.497118,0.01381,3.022
+baseline_no_rescue,"Baseline (h=0.50, no rescue)",dark_clstr295,4061,598,0.9928,0.998787,0.6896,0.8139,0.2539,0.943279,0.732882,0.016973,1.743
+baseline_no_rescue,"Baseline (h=0.50, no rescue)",amarillovirales,6238,1103,0.9605,0.978435,0.2516,0.3987,0.019,0.558927,0.338415,0.012593,6.867
+baseline_no_rescue,"Baseline (h=0.50, no rescue)",nidovirales,6256,574,0.9273,0.982711,0.2135,0.347,0.0094,0.584252,0.353521,0.003874,6.115
+strict_default,"Strict default (h=0.50, rescue=1)",birnaviridae,2090,361,0.9658,0.987001,0.5251,0.6803,0.1179,0.803187,0.644598,0.028759,0.589
+strict_default,"Strict default (h=0.50, rescue=1)",permutotetraviridae,2061,453,0.9901,0.995278,0.6658,0.7962,0.1714,0.862968,0.726941,0.046341,0.861
+strict_default,"Strict default (h=0.50, rescue=1)",insthoviricetes,3865,1225,0.9731,0.983443,0.4145,0.5813,0.0447,0.826977,0.496652,0.01381,3.31
+strict_default,"Strict default (h=0.50, rescue=1)",dark_clstr295,4013,510,0.9921,0.998014,0.6888,0.8131,0.2435,0.942917,0.732096,0.016418,2.135
+strict_default,"Strict default (h=0.50, rescue=1)",amarillovirales,6071,1160,0.9611,0.976817,0.2976,0.4545,0.029,0.776761,0.399147,0.018223,7.024
+strict_default,"Strict default (h=0.50, rescue=1)",nidovirales,6194,569,0.8953,0.963405,0.2327,0.3694,0.0104,0.665227,0.3849,0.004952,5.815
+balanced,"Balanced (h=0.35, rescue=1)",birnaviridae,1817,423,0.9543,0.985651,0.611,0.745,0.2122,0.861118,0.750877,0.030215,0.604
+balanced,"Balanced (h=0.35, rescue=1)",permutotetraviridae,1743,527,0.9769,0.98328,0.738,0.8408,0.2381,0.913466,0.80077,0.10122,0.81
+balanced,"Balanced (h=0.35, rescue=1)",insthoviricetes,2971,1061,0.9476,0.966615,0.497,0.652,0.087,0.879063,0.594128,0.023228,3.174
+balanced,"Balanced (h=0.35, rescue=1)",dark_clstr295,3152,565,0.9882,0.995429,0.7522,0.8542,0.3044,0.964962,0.797704,0.045094,2.839
+balanced,"Balanced (h=0.35, rescue=1)",amarillovirales,4770,1355,0.9353,0.960066,0.3338,0.492,0.04,0.74149,0.444562,0.028812,6.639
+balanced,"Balanced (h=0.35, rescue=1)",nidovirales,5073,1249,0.8529,0.950408,0.2868,0.4293,0.0167,0.852472,0.473777,0.007119,5.527
+sensitive,"Sensitive (h=0.25, rescue=1)",birnaviridae,1662,456,0.9337,0.969188,0.6595,0.773,0.276,0.900582,0.806033,0.051329,0.549
+sensitive,"Sensitive (h=0.25, rescue=1)",permutotetraviridae,1545,562,0.9638,0.974255,0.7816,0.8632,0.2952,0.937406,0.842637,0.163415,0.842
+sensitive,"Sensitive (h=0.25, rescue=1)",insthoviricetes,2400,936,0.9242,0.947437,0.5674,0.7031,0.1043,0.927506,0.67552,0.040106,3.026
+sensitive,"Sensitive (h=0.25, rescue=1)",dark_clstr295,2598,730,0.9779,0.989474,0.7809,0.8684,0.3135,0.971825,0.826882,0.066615,2.201
+sensitive,"Sensitive (h=0.25, rescue=1)",amarillovirales,3935,1043,0.9143,0.941613,0.3941,0.5508,0.059,0.888926,0.524693,0.034442,6.707
+sensitive,"Sensitive (h=0.25, rescue=1)",nidovirales,4273,1370,0.8345,0.941964,0.3114,0.4535,0.0125,0.862651,0.513021,0.009694,5.313
+max_f1_no_rescue,"Max-F1 ablation (h=0.15, no rescue)",birnaviridae,1468,490,0.9093,0.955289,0.7071,0.7955,0.3398,0.92082,0.852683,0.102657,0.554
+max_f1_no_rescue,"Max-F1 ablation (h=0.15, no rescue)",permutotetraviridae,1334,586,0.9543,0.968857,0.8266,0.8859,0.3769,0.956359,0.882138,0.263415,0.829
+max_f1_no_rescue,"Max-F1 ablation (h=0.15, no rescue)",insthoviricetes,1857,1051,0.8902,0.920106,0.6589,0.7572,0.1391,0.947227,0.780311,0.066825,2.819
+max_f1_no_rescue,"Max-F1 ablation (h=0.15, no rescue)",dark_clstr295,2087,707,0.9723,0.985423,0.818,0.8885,0.3329,0.98173,0.864152,0.101004,2.121
+max_f1_no_rescue,"Max-F1 ablation (h=0.15, no rescue)",amarillovirales,3148,1084,0.8777,0.9166,0.4351,0.5818,0.053,0.874988,0.573727,0.053604,6.52
+max_f1_no_rescue,"Max-F1 ablation (h=0.15, no rescue)",nidovirales,3492,683,0.7811,0.913023,0.3498,0.4832,0.0177,0.868898,0.571903,0.01742,5.577
+max_f1,"Max-F1 (h=0.15, rescue=2)",birnaviridae,1469,492,0.9098,0.955618,0.7055,0.7947,0.3384,0.921073,0.850491,0.103386,0.577
+max_f1,"Max-F1 (h=0.15, rescue=2)",permutotetraviridae,1290,599,0.9409,0.958439,0.828,0.8808,0.3714,0.955985,0.883261,0.26748,0.88
+max_f1,"Max-F1 (h=0.15, rescue=2)",insthoviricetes,1863,1056,0.8893,0.919447,0.6578,0.7563,0.1379,0.948602,0.779237,0.065979,2.956
+max_f1,"Max-F1 (h=0.15, rescue=2)",dark_clstr295,2119,703,0.9672,0.980386,0.8172,0.8859,0.3303,0.979356,0.863077,0.104942,2.189
+max_f1,"Max-F1 (h=0.15, rescue=2)",amarillovirales,3043,1018,0.8769,0.914567,0.4809,0.6212,0.074,0.936996,0.635923,0.054091,6.616
+max_f1,"Max-F1 (h=0.15, rescue=2)",nidovirales,3508,673,0.7893,0.916538,0.3719,0.5056,0.0282,0.91409,0.608642,0.017693,5.627
+horizon_005,"Horizon 0.05 (h=0.05, rescue=2)",birnaviridae,1222,557,0.8457,0.88898,0.7327,0.7852,0.3634,0.938275,0.876798,0.134328,0.665
+horizon_005,"Horizon 0.05 (h=0.05, rescue=2)",permutotetraviridae,1088,622,0.9269,0.94484,0.8642,0.8944,0.4299,0.971197,0.921639,0.282114,0.955
+horizon_005,"Horizon 0.05 (h=0.05, rescue=2)",insthoviricetes,1295,831,0.8368,0.885188,0.7275,0.7784,0.1826,0.967292,0.855896,0.101799,3.237
+horizon_005,"Horizon 0.05 (h=0.05, rescue=2)",dark_clstr295,1545,640,0.9491,0.966573,0.865,0.9051,0.351,0.991171,0.910489,0.159299,2.198
+horizon_005,"Horizon 0.05 (h=0.05, rescue=2)",amarillovirales,2224,995,0.8074,0.860691,0.5323,0.6417,0.083,0.949512,0.68741,0.105459,6.77
+horizon_005,"Horizon 0.05 (h=0.05, rescue=2)",nidovirales,2617,1126,0.7091,0.851537,0.4147,0.5233,0.0271,0.911005,0.669155,0.033993,5.573
+mafft_linsi,MAFFT L-INS-i (reference),birnaviridae,817,817,0.8042,1.0,0.8059,0.805,0.4688,1.0,1.0,1.0,0.0
+mafft_linsi,MAFFT L-INS-i (reference),permutotetraviridae,868,868,0.9092,1.0,0.9102,0.9097,0.5361,1.0,1.0,1.0,0.0
+mafft_linsi,MAFFT L-INS-i (reference),insthoviricetes,945,945,0.8303,1.0,0.8298,0.83,0.3155,1.0,1.0,1.0,0.0
+mafft_linsi,MAFFT L-INS-i (reference),dark_clstr295,953,953,0.9348,1.0,0.9395,0.9372,0.456,1.0,1.0,1.0,0.0
+mafft_linsi,MAFFT L-INS-i (reference),amarillovirales,1162,1162,0.7295,1.0,0.7335,0.7315,0.155,1.0,1.0,1.0,0.0
+mafft_linsi,MAFFT L-INS-i (reference),nidovirales,1202,1202,0.5901,1.0,0.5994,0.5947,0.0574,1.0,1.0,1.0,0.0

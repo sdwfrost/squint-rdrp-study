@@ -134,6 +134,30 @@ def main():
         must_contain(dname, dtext, f"{pe_sum['extant_best_of_3']['mean_accuracy_pct']:.1f}", "Proto E best3 acc")
         must_contain(dname, dtext, f"{pe_sum['ancestral_root']['mean_true_gain_nats']:.1f}", "Proto E root gain")
 
+    # 10. Verify Table S8 (Prototype F / PR #7 Sensitivity & Profile-Rescue Pareto Frontier)
+    pareto = json.load(open(os.path.join(TABLES_DIR, "05b_sensitivity_pareto.json")))
+    p_sum = {r["mode_id"]: r for r in pareto["summary"]}
+    p_coh = {(r["mode_id"], r["cohort"]): r for r in pareto["by_cohort"]}
+    for mid in ("baseline_no_rescue", "strict_default", "balanced", "sensitive", "max_f1_no_rescue", "max_f1", "horizon_005"):
+        r = p_sum[mid]
+        assert r["decoy_real_fp"] == 0 and r["decoy_shuf_singletons"] == 15, f"Decoy regression in {mid}"
+        for dname, dtext in [("TEX", tex), ("MD", md)]:
+            must_contain(dname, dtext, f"{r['mean_precision']:.3f}", f"T8 {mid} Prec")
+            must_contain(dname, dtext, f"{r['mean_pair_f1']:.3f}", f"T8 {mid} F1")
+            must_contain(dname, dtext, f"{r['mean_tc']:.3f}", f"T8 {mid} TC")
+            must_contain(dname, dtext, f"{r['mean_cons_h15_recall']:.3f}", f"T8 {mid} ConsH")
+    # Verify per-cohort deep-order profile-rescue ablation numbers
+    for coh, mid in [
+        ("amarillovirales", "strict_default"),
+        ("amarillovirales", "max_f1"),
+        ("nidovirales", "strict_default"),
+        ("nidovirales", "max_f1"),
+    ]:
+        rc = p_coh[(mid, coh)]
+        for dname, dtext in [("TEX", tex), ("MD", md)]:
+            must_contain(dname, dtext, f"{rc['pair_f1']:.3f}", f"T8 {coh} {mid} F1")
+            must_contain(dname, dtext, f"{100.0 * rc['cons_h15_recall']:.1f}", f"T8 {coh} {mid} ConsH%")
+
     if errors:
         print(f"FAILED {len(errors)} / {checks} verification checks:", file=sys.stderr)
         for e in errors:

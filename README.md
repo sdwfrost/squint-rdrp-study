@@ -3,7 +3,7 @@
 **Author:** Simon D. W. Frost *et al.*  
 **Supplementary Study Repository for:** [SQUINT (`veg/squint`)](https://github.com/veg/squint) — *Scale-Quotiented Unaligned-Interval Network Transducer*
 
-This repository contains the complete supplementary manuscript, pinned datasets, external UniProt non-*Riboviria* decoys, benchmark scripts, CSV/JSON result tables, showcase `.hdb` SQLite archives, exported alignable islands, and publication-grade figures (Figures S1–S6) evaluating SQUINT against both `RdRp-scan`'s Clustal Omega alignments and **MAFFT v7.526 (`--auto` and L-INS-i)** on divergent viral RNA-dependent RNA polymerase (RdRp) sequences from [`JustineCharon/RdRp-scan`](https://github.com/JustineCharon/RdRp-scan), together with a **three-regime simulated known-ancestor RdRp ASR benchmark** and five prospective SQUINT feature prototypes.
+This repository contains the complete supplementary manuscript, pinned datasets, external UniProt non-*Riboviria* decoys, benchmark scripts, CSV/JSON result tables, showcase `.hdb` SQLite archives, exported alignable islands, and publication-grade figures (Figures S1–S7) evaluating SQUINT against both `RdRp-scan`'s Clustal Omega alignments and **MAFFT v7.526 (`--auto` and L-INS-i)** on divergent viral RNA-dependent RNA polymerase (RdRp) sequences from [`JustineCharon/RdRp-scan`](https://github.com/JustineCharon/RdRp-scan), together with a **three-regime simulated known-ancestor RdRp ASR benchmark**, five prospective SQUINT feature prototypes, and the **PR #7 biophysical profile-to-profile MDL corridor rescue and Bayes/MEA sensitivity frontier**.
 
 ---
 
@@ -33,6 +33,9 @@ This repository contains the complete supplementary manuscript, pinned datasets,
    - **Prototype C (`--allow-permutations` 2-cut probe):** Peaks sharply at exact inverse cut $k=55\%$ (`+103.3 nats` on *Birnaviridae*, `+10.1 nats` on *Insthoviricetes*) with **0/8 false merges** across an 11-cut shuffled null.
    - **Prototype D (`--sanitize-ids`):** Disambiguates all 49 whitespace header collisions losslessly.
    - **Prototype E (`squint recruit`, 5 stratified splits, 100 real + 125 decoy queries):** True ancestral root (`1×`) significantly beats median-length extant (`+141.4` vs. `+123.0 nats`, paired Wilcoxon $p = 6.29 \times 10^{-3}$), while `best-of-3` extant (`3×`) reaches **99.0% ± 2.2% accuracy** and **100.0% decoy specificity**, motivating profile-based multi-clade `.hdb` recruitment.
+8. **PR #7 Biophysical Profile-to-Profile MDL Corridor Rescue & Bayes/MEA Sensitivity Frontier (`--sensitivity`, `--horizon`):**
+   - **Zero-regression default (`--sensitivity strict`):** Boosts *Amarillovirales* conserved consensus recall **55.9% → 77.7% (+21.8 pts)** and *Nidovirales* **58.4% → 66.5% (+8.1 pts)** at **0.963** Precision, **0/44** decoy FP, and zero runtime overhead (81/81 Rust tests passing).
+   - **MEA sensitivity (`--sensitivity max-f1`, $h=0.15$):** Lifts 6-cohort mean Pair F1 **0.603 → 0.741** (+13.8 pts, closing 70% of the gap to MAFFT's 0.801; **0.755** at `--horizon 0.05`), more than doubles TC (**0.103 → 0.213**), and recovers **94.3%** of conserved consensus columns while still beating MAFFT L-INS-i in Precision by **+9.6 pts (0.896 vs. 0.800)** and maintaining **0/44 real-vs-decoy FP (15/15 shuffled singletons)** at every operating point.
 
 ---
 
@@ -42,13 +45,13 @@ This repository contains the complete supplementary manuscript, pinned datasets,
 squint-rdrp-study/
 ├── Makefile                                  # End-to-end deterministic pipeline (`make all`)
 ├── manuscript/
-│   ├── supplementary_rdrp_study.tex          # Publication LaTeX manuscript (Tables S1–S7)
+│   ├── supplementary_rdrp_study.tex          # Publication LaTeX manuscript (Tables S1–S8)
 │   ├── supplementary_rdrp_study.md           # GitHub-readable Markdown twin
 │   ├── supplementary_rdrp_study.html         # Self-contained HTML5 manuscript (MathML + embedded PNGs)
 │   ├── supplementary_rdrp_study.pdf          # Publication-typeset PDF (via Pandoc + headless Chrome)
 │   ├── references.bib                        # BibTeX bibliography
 │   ├── style.css & pdf_to_png.lua            # HTML5/PDF rendering assets
-│   └── figures/                              # Figures S1–S6 in PDF, SVG, and 300-DPI PNG
+│   └── figures/                              # Figures S1–S7 in PDF, SVG, and 300-DPI PNG
 ├── data/
 │   ├── manifest.json                         # Pinned RdRp-scan commit + SHA-256 + audit stats
 │   ├── raw/                                  # 27 pinned RdRp-scan FASTAs + 15 UniProt non-RdRp decoys
@@ -61,7 +64,8 @@ squint-rdrp-study/
 │   ├── 03_run_ancestors_and_bubbles.py       # Empirical ASR + bubble null + simulated known-ancestor ASR
 │   ├── 04_run_islands_ablation.py            # All-8-cohort g=0..35 islands ablation + pos= verification
 │   ├── 05_prototype_new_features.py          # Prototypes A–E with ARI, top-K, rotation null & 5-split tests
-│   ├── 06_make_figures.py                    # Generate Figures S1–S6 (PDF/SVG/PNG)
+│   ├── 05b_run_sensitivity_pareto.py         # PR #7 profile corridor rescue & Bayes/MEA Pareto frontier
+│   ├── 06_make_figures.py                    # Generate Figures S1–S7 (PDF/SVG/PNG)
 │   ├── 07_render_manuscript.py               # Render .tex -> standalone HTML5 & PDF
 │   └── 08_verify_numbers.py                  # Automated CSV-vs-manuscript numerical verification
 └── results/
