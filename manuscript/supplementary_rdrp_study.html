@@ -421,10 +421,11 @@ pairwise identity falls below the chosen threshold, and (ii)
 force-aligning non-homologous loops, flanking domains, or non-RdRp
 contaminant sequences into shared columns that inflate site entropy and
 distort phylogenetic inference.</p>
-<p>SQUINT <span class="citation" data-cites="kosakovskypond2026squint">(Kosakovsky Pond et al.
-2026)</span> addresses both failure modes from first principles via the
-Minimum Description Length (MDL) principle <span class="citation" data-cites="rissanen1978modeling">(Rissanen 1978)</span>. By scoring
-alignments strictly in lossless code-length savings
+<p>SQUINT <span class="citation" data-cites="kosakovskypond2026squint">(<span class="nocase">Kosakovsky
+Pond et al.</span> 2026)</span> addresses both failure modes from first
+principles via the Minimum Description Length (MDL) principle <span class="citation" data-cites="rissanen1978modeling">(Rissanen
+1978)</span>. By scoring alignments strictly in lossless code-length
+savings
 (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>→</mo><msub><mi>L</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">v</mi></mrow></msub></mrow><annotation encoding="application/x-tex">L_0 \rightarrow L_{\mathrm{prov}}</annotation></semantics></math>,
 in nats) using a Kraft-tight 7-state evolutionary pair transducer and
 progressive 5-state profile aligner, SQUINT refuses to merge sequence
@@ -3317,8 +3318,10 @@ pipelines are publicly archived at <a href="https://github.com/sdwfrost/squint-r
 <code>make all</code> regenerates every table, figure,
 number-verification check, and rendered HTML5/PDF manuscript
 deterministically from source inputs (fixed seed <code>20261207</code>,
-SQUINT PR #5 commit <code>f6288e1</code>, PR #7 commit
-<code>8a5bbed</code>, and PR #8 commit <code>f5192ed</code>,
+upstream SQUINT <span class="citation" data-cites="kosakovskypond2026squint">(<span class="nocase">Kosakovsky
+Pond et al.</span> 2026)</span> at <a href="https://github.com/veg/squint" class="uri">https://github.com/veg/squint</a> with fork optimization
+PR #5 commit <code>f6288e1</code>, PR #7 commit <code>8a5bbed</code>,
+and PR #8 commit <code>f5192ed</code> at <a href="https://github.com/sdwfrost/squint" class="uri">https://github.com/sdwfrost/squint</a>,
 MAFFT <code>v7.526</code>).</p>
 <h1 class="unnumbered" id="bibliography">Supplementary References</h1>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
@@ -3375,10 +3378,10 @@ World.”</span> <em>Microbiology and Molecular Biology Reviews</em> 84
 (2): e00061–19. <a href="https://doi.org/10.1128/MMBR.00061-19">https://doi.org/10.1128/MMBR.00061-19</a>.
 </div>
 <div id="ref-kosakovskypond2026squint" class="csl-entry" role="listitem">
-Kosakovsky Pond, Sergei L., Simon D. W. Frost, and Anton Nekrutenko.
-2026. <em><span>SQUINT</span>: Scale-Quotiented Unaligned-Interval
-Network Transducer for Lossless Multi-Scale Sequence Homology</em>.
-Software and preprint manuscript, <a href="https://github.com/veg/squint" class="uri">https://github.com/veg/squint</a>.
+<span class="nocase">Kosakovsky Pond, Sergei L. et al.</span> 2026.
+<em><span>SQUINT</span>: Lossless Compression Resolves a Multi-Scale
+Hierarchy of Sequence Homology</em>. Software and preprint manuscript,
+<a href="https://github.com/veg/squint" class="uri">https://github.com/veg/squint</a>.
 </div>
 <div id="ref-le2008improved" class="csl-entry" role="listitem">
 Le, Si Quang, and Olivier Gascuel. 2008. <span>“An Improved General

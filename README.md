@@ -80,7 +80,7 @@ squint-rdrp-study/
 ## Quick Reproduction
 
 ### Prerequisites
-- **SQUINT** built from [`veg/squint`](https://github.com/veg/squint) (PR #5 commit `f6288e1` or later, supporting `--trim-terminal-x` and `islands --drop-private`). Set `SQUINT_BIN=/path/to/squint` if not on `PATH`.
+- **SQUINT** ([`veg/squint`](https://github.com/veg/squint), Kosakovsky Pond *et al.* 2026), built with our fork improvements from [`sdwfrost/squint`](https://github.com/sdwfrost/squint) (PR #5 commit `f6288e1`, PR #7 `8a5bbed`, and PR #8 `f5192ed`, supporting `--trim-terminal-x`, `islands --drop-private`, and `--sensitivity`). Set `SQUINT_BIN=/path/to/squint` if not on `PATH`.
 - **MAFFT** v7.526+ (`mafft` on `PATH` or `MAFFT_BIN=/path/to/mafft`).
 - **Python 3.9+** and **[`uv`](https://docs.astral.sh/uv/)** (for `numpy`, `scipy`, and `matplotlib`).
 - **Pandoc 3+** and **Google Chrome / Chromium** (only required for `make render` HTML5/PDF generation).
@@ -99,6 +99,6 @@ Or run individual stages (`make fetch`, `make core`, `make storage`, `make asr`,
 ## Citation
 
 If you use this study, scripts, or benchmark cohorts, please cite:
-- **SQUINT:** Kosakovsky Pond, S. L., Frost, S. D. W., & Nekrutenko, A. (2026). *SQUINT: Scale-Quotiented Unaligned-Interval Network Transducer for lossless multi-scale sequence homology.* https://github.com/veg/squint
+- **SQUINT:** Kosakovsky Pond, S. L. *et al.* (2026). *SQUINT: Lossless compression resolves a multi-scale hierarchy of sequence homology.* https://github.com/veg/squint (fork optimization PR #5/#7/#8 commits `f6288e1`/`8a5bbed`/`f5192ed`: https://github.com/sdwfrost/squint)
 - **RdRp-scan:** Charon, J., Buchmann, J. P., Sadiq, S., & Holmes, E. C. (2022). *RdRp-scan: A bioinformatic resource to identify and annotate divergent RNA viruses in metagenomic sequence data.* Virus Evolution, 8(2), veac082. https://doi.org/10.1093/ve/veac082
 - **MAFFT:** Katoh, K., & Standley, D. M. (2013). *MAFFT multiple sequence alignment software version 7: improvements in performance and usability.* Molecular Biology and Evolution, 30(4), 772–780. https://doi.org/10.1093/molbev/mst010
