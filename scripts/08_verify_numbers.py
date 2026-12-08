@@ -134,10 +134,11 @@ def main():
         must_contain(dname, dtext, f"{pe_sum['extant_best_of_3']['mean_accuracy_pct']:.1f}", "Proto E best3 acc")
         must_contain(dname, dtext, f"{pe_sum['ancestral_root']['mean_true_gain_nats']:.1f}", "Proto E root gain")
 
-    # 10. Verify Table S8 (Prototype F / PR #7 Sensitivity & Profile-Rescue Pareto Frontier)
+    # 10. Verify Table S8 (Prototype F / PR #7-PR #8 Sensitivity & Mechanistic WSP Pareto Frontier)
     pareto = json.load(open(os.path.join(TABLES_DIR, "05b_sensitivity_pareto.json")))
     p_sum = {r["mode_id"]: r for r in pareto["summary"]}
     p_coh = {(r["mode_id"], r["cohort"]): r for r in pareto["by_cohort"]}
+    assert p_sum["mafft_linsi"]["mean_disagree_recall"] == 0.0, "MAFFT C\\M disagree recall must be 0.0!"
     for mid in ("baseline_no_rescue", "strict_default", "balanced", "sensitive", "max_f1_no_rescue", "max_f1", "horizon_005"):
         r = p_sum[mid]
         assert r["decoy_real_fp"] == 0 and r["decoy_shuf_singletons"] == 15, f"Decoy regression in {mid}"

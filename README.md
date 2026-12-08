@@ -3,7 +3,7 @@
 **Author:** Simon D. W. Frost *et al.*  
 **Supplementary Study Repository for:** [SQUINT (`veg/squint`)](https://github.com/veg/squint) — *Scale-Quotiented Unaligned-Interval Network Transducer*
 
-This repository contains the complete supplementary manuscript, pinned datasets, external UniProt non-*Riboviria* decoys, benchmark scripts, CSV/JSON result tables, showcase `.hdb` SQLite archives, exported alignable islands, and publication-grade figures (Figures S1–S7) evaluating SQUINT against both `RdRp-scan`'s Clustal Omega alignments and **MAFFT v7.526 (`--auto` and L-INS-i)** on divergent viral RNA-dependent RNA polymerase (RdRp) sequences from [`JustineCharon/RdRp-scan`](https://github.com/JustineCharon/RdRp-scan), together with a **three-regime simulated known-ancestor RdRp ASR benchmark**, five prospective SQUINT feature prototypes, and the **PR #7 biophysical profile-to-profile MDL corridor rescue and Bayes/MEA sensitivity frontier**.
+This repository contains the complete supplementary manuscript, pinned datasets, external UniProt non-*Riboviria* decoys, benchmark scripts, CSV/JSON result tables, showcase `.hdb` SQLite archives, exported alignable islands, and publication-grade figures (Figures S1–S7) evaluating SQUINT against both `RdRp-scan`'s Clustal Omega alignments and **MAFFT v7.526 (`--auto` and L-INS-i)** on divergent viral RNA-dependent RNA polymerase (RdRp) sequences from [`JustineCharon/RdRp-scan`](https://github.com/JustineCharon/RdRp-scan), together with a **three-regime simulated known-ancestor RdRp ASR benchmark**, five prospective SQUINT feature prototypes, and the **PR #7/PR #8 speed & accuracy overhaul (4-lane NEON SIMD transducer, biophysical profile-to-profile corridor rescue, mechanistic `SymLogOdds` WSP DP, and Bayes/MEA sensitivity frontier)**.
 
 ---
 
@@ -33,9 +33,10 @@ This repository contains the complete supplementary manuscript, pinned datasets,
    - **Prototype C (`--allow-permutations` 2-cut probe):** Peaks sharply at exact inverse cut $k=55\%$ (`+103.3 nats` on *Birnaviridae*, `+10.1 nats` on *Insthoviricetes*) with **0/8 false merges** across an 11-cut shuffled null.
    - **Prototype D (`--sanitize-ids`):** Disambiguates all 49 whitespace header collisions losslessly.
    - **Prototype E (`squint recruit`, 5 stratified splits, 100 real + 125 decoy queries):** True ancestral root (`1×`) significantly beats median-length extant (`+141.4` vs. `+123.0 nats`, paired Wilcoxon $p = 6.29 \times 10^{-3}$), while `best-of-3` extant (`3×`) reaches **99.0% ± 2.2% accuracy** and **100.0% decoy specificity**, motivating profile-based multi-clade `.hdb` recruitment.
-8. **PR #7 Biophysical Profile-to-Profile MDL Corridor Rescue & Bayes/MEA Sensitivity Frontier (`--sensitivity`, `--horizon`):**
-   - **Zero-regression default (`--sensitivity strict`):** Boosts *Amarillovirales* conserved consensus recall **55.9% → 77.7% (+21.8 pts)** and *Nidovirales* **58.4% → 66.5% (+8.1 pts)** at **0.963** Precision, **0/44** decoy FP, and zero runtime overhead (81/81 Rust tests passing).
-   - **MEA sensitivity (`--sensitivity max-f1`, $h=0.15$):** Lifts 6-cohort mean Pair F1 **0.603 → 0.741** (+13.8 pts, closing 70% of the gap to MAFFT's 0.801; **0.755** at `--horizon 0.05`), more than doubles TC (**0.103 → 0.213**), and recovers **94.3%** of conserved consensus columns while still beating MAFFT L-INS-i in Precision by **+9.6 pts (0.896 vs. 0.800)** and maintaining **0/44 real-vs-decoy FP (15/15 shuffled singletons)** at every operating point.
+8. **PR #7/PR #8 Speed & Accuracy Overhaul (SIMD Transducer, Mechanistic `SymLogOdds` WSP DP, & Sensitivity Frontier `--sensitivity`, `--horizon`):**
+   - **2.1–2.8× faster end-to-end:** 4-lane NEON `f32` SIMD forward/backward transducer kernels + 2-row streaming backward DP + chunked parallel speculative refinement cut 6-cohort runtime from 18.8–19.9 s to **7.8–10.0 s**, 88-seq decoy calibration from 13.3–14.7 s to **5.0–5.4 s** (>4× faster than MAFFT's 21.5 s), and full-phylum *Kitrinoviricota* ($N=454$) from 55.8 s to **25.7 s (`max-f1`) / 27.2 s (`strict`)** (81/81 Rust unit tests passing; exact `-T 1` vs. `-T 8` determinism).
+   - **Zero-regression default (`--sensitivity strict`):** Boosts *Amarillovirales* conserved consensus recall **55.9% → 77.7% (+21.8 pts)** at **0.967** Precision and **0/44** decoy FP.
+   - **MEA + Mechanistic `SymLogOdds` WSP DP (`--sensitivity max-f1`, $h=0.15$):** Lifts 6-cohort mean Pair F1 **0.603 → 0.795** (+19.3 pts, closing 97% of the gap to MAFFT's 0.801), **more than triples TC (0.103 → 0.327, +218%)**, recovers **98.2%** of conserved consensus columns (**94.2%** all-consensus), **outperforms MAFFT L-INS-i on both F1 and TC on 3/6 cohorts** (*Amarillovirales* 0.758 vs. 0.732, `dark_clstr295` 0.939 vs. 0.937, *Permutotetraviridae* 0.910 vs. 0.910), and maintains **0/44 real-vs-decoy FP (15/15 shuffled singletons)** at every operating point.
 
 ---
 
@@ -64,7 +65,7 @@ squint-rdrp-study/
 │   ├── 03_run_ancestors_and_bubbles.py       # Empirical ASR + bubble null + simulated known-ancestor ASR
 │   ├── 04_run_islands_ablation.py            # All-8-cohort g=0..35 islands ablation + pos= verification
 │   ├── 05_prototype_new_features.py          # Prototypes A–E with ARI, top-K, rotation null & 5-split tests
-│   ├── 05b_run_sensitivity_pareto.py         # PR #7 profile corridor rescue & Bayes/MEA Pareto frontier
+│   ├── 05b_run_sensitivity_pareto.py         # PR #7/PR #8 profile/WSP rescue & Bayes/MEA Pareto frontier
 │   ├── 06_make_figures.py                    # Generate Figures S1–S7 (PDF/SVG/PNG)
 │   ├── 07_render_manuscript.py               # Render .tex -> standalone HTML5 & PDF
 │   └── 08_verify_numbers.py                  # Automated CSV-vs-manuscript numerical verification

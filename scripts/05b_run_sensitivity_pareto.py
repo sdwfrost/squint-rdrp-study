@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Benchmark SQUINT PR #7 biophysical profile-to-profile MDL corridor rescue and
-Bayes/MEA intra-component sensitivity presets (--sensitivity / --horizon / --no-profile-rescue)
-across all 6 RdRp-scan cohorts and the 88-sequence decoy calibration pool, compared against
-MAFFT L-INS-i.
+"""Benchmark SQUINT PR #8 speed & accuracy overhaul (4-lane NEON SIMD transducer,
+parallel speculative refinement, biophysical profile-to-profile MDL corridor rescue,
+mechanistic SymLogOdds WSP DP, and Bayes/MEA intra-component sensitivity presets
+--sensitivity / --horizon / --no-profile-rescue) across all 6 RdRp-scan cohorts and
+the 88-sequence decoy calibration pool, compared against MAFFT L-INS-i.
 
 Outputs:
   - results/tables/05b_sensitivity_pareto.json
@@ -49,8 +50,8 @@ MODES = [
 ]
 
 
-def find_pr7_squint_bin() -> str:
-    env_bin = os.environ.get("SQUINT_PR7_BIN") or os.environ.get("SQUINT_BIN")
+def find_pr8_squint_bin() -> str:
+    env_bin = os.environ.get("SQUINT_PR8_BIN") or os.environ.get("SQUINT_PR7_BIN") or os.environ.get("SQUINT_BIN")
     cands = [
         env_bin,
         os.path.join(REPO_ROOT, "..", "lab", "code", "squint", "target", "release", "squint"),
@@ -59,8 +60,8 @@ def find_pr7_squint_bin() -> str:
         if c and os.path.isfile(c):
             return os.path.abspath(c)
     raise FileNotFoundError(
-        "Could not locate SQUINT PR #7 binary with --sensitivity support. "
-        "Build pr/7-profile-corridor-rescue-and-sensitivity or set SQUINT_PR7_BIN."
+        "Could not locate SQUINT PR #8 binary with --sensitivity support. "
+        "Build pr/8-speed-accuracy-overhaul or set SQUINT_PR8_BIN."
     )
 
 
@@ -119,10 +120,22 @@ def eval_decoy_pool(bin_path: str, cli_flags: list, threads: str, td: str) -> di
 
 
 def main():
-    bin_path = find_pr7_squint_bin()
+    bin_path = find_pr8_squint_bin()
     threads = os.environ.get("SQUINT_THREADS", "8")
     os.makedirs(TABLES_DIR, exist_ok=True)
-    print(f"Using SQUINT PR #7 binary: {bin_path} (threads={threads})", flush=True)
+    print(f"Using SQUINT PR #8 binary: {bin_path} (threads={threads})", flush=True)
+
+    # Load MAFFT L-INS-i runtimes from 01_core_benchmarks.json (recorded on the same 8-thread host)
+    mafft_rt = {}
+    core_json_path = os.path.join(TABLES_DIR, "01_core_benchmarks.json")
+    if os.path.isfile(core_json_path):
+        core_j = json.load(open(core_json_path))
+        for r in core_j.get("aligner_benchmark", []):
+            if r.get("method") == "mafft_linsi":
+                mafft_rt[r["cohort"]] = float(r.get("runtime_s", 0.0))
+
+    # Warm binary page cache so the first mode isn't penalized by cold executable load
+    subprocess.run([bin_path, "--version"], capture_output=True)
 
     # Preload masked ClustalO references and MAFFT L-INS-i MSAs
     refs, mafs = {}, {}
@@ -235,10 +248,12 @@ def main():
                 flush=True,
             )
 
-    # Add MAFFT L-INS-i reference row
-    m_precs, m_recs, m_f1s, m_tcs = [], [], [], []
+    # Add MAFFT L-INS-i reference row (note: by definition M \cap (C \ M) = \emptyset,
+    # so MAFFT's recall on ClustalO-only disagreeing pairs C \ M is identically 0.0)
+    m_precs, m_recs, m_f1s, m_tcs, m_dts = [], [], [], [], []
     for coh in COHORTS:
         ev = eval_msa_against_masked_ref(refs[coh], mafs[coh])
+        m_dt = round(mafft_rt.get(coh, 0.0), 3)
         by_cohort_rows.append(
             {
                 "mode_id": "mafft_linsi",
@@ -253,14 +268,15 @@ def main():
                 "exact_col_tc": round(ev["exact_col_tc"], 6),
                 "cons_h15_recall": 1.0,
                 "cons_all_recall": 1.0,
-                "disagree_recall": 1.0,
-                "runtime_s": 0.0,
+                "disagree_recall": 0.0,
+                "runtime_s": m_dt,
             }
         )
         m_precs.append(ev["pair_precision"])
         m_recs.append(ev["pair_recall"])
         m_f1s.append(ev["pair_f1"])
         m_tcs.append(ev["exact_col_tc"])
+        m_dts.append(m_dt)
     n = len(COHORTS)
     summary_rows.append(
         {
@@ -274,8 +290,8 @@ def main():
             "mean_tc": round(sum(m_tcs) / n, 6),
             "mean_cons_h15_recall": 1.0,
             "mean_cons_all_recall": 1.0,
-            "mean_disagree_recall": 1.0,
-            "total_cohort_runtime_s": 0.0,
+            "mean_disagree_recall": 0.0,
+            "total_cohort_runtime_s": round(sum(m_dts), 3),
             "decoy_components": 1,
             "decoy_real_fp": 44,
             "decoy_shuf_singletons": 0,
@@ -300,7 +316,7 @@ def main():
     with open(out_json, "w") as f:
         json.dump(
             {
-                "squint_pr7_bin": os.path.basename(bin_path),
+                "squint_pr8_bin": os.path.basename(bin_path),
                 "cohorts": COHORTS,
                 "summary": summary_rows,
                 "by_cohort": by_cohort_rows,
